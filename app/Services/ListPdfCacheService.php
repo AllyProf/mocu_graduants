@@ -3,6 +3,8 @@
 namespace App\Services;
 
 use Barryvdh\DomPDF\Facade\Pdf;
+use iio\libmergepdf\Driver\TcpdiDriver;
+use iio\libmergepdf\Merger;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\File;
@@ -20,6 +22,9 @@ class ListPdfCacheService
     public const TYPE_GRADUANDS = 'graduands';
 
     public const TYPE_BEST_STUDENTS = 'best-students';
+
+    /** Rows per DomPDF pass — keeps peak memory low on shared hosts. */
+    protected const PDF_CHUNK_SIZE = 150;
 
     /**
      * Return a cached PDF download, generating the file on cache miss.
@@ -54,7 +59,8 @@ class ListPdfCacheService
         $this->raiseLimits();
         $built = [];
 
-        foreach ([self::TYPE_GRADUANDS, self::TYPE_BEST_STUDENTS] as $type) {
+        // Best students first (small) so a memory failure on graduands still leaves one cache.
+        foreach ([self::TYPE_BEST_STUDENTS, self::TYPE_GRADUANDS] as $type) {
             $filters = $this->normalizeFilters(new Request());
             $rows = $this->rowsFor($type, $data, $filters);
             $meta = $this->metaFor($type);
@@ -192,42 +198,134 @@ class ListPdfCacheService
      * @param  array{q: string, level: string, programme: string, year: string}  $filters
      */
     /**
-     * DomPDF on full graduand lists can exceed default 30s / low memory caps.
+     * Keep limits modest — asking for 1G on a small VPS gets the process OOM-killed.
      */
     protected function raiseLimits(): void
     {
         if (function_exists('set_time_limit')) {
-            @set_time_limit(600);
+            @set_time_limit(900);
         }
 
-        @ini_set('max_execution_time', '600');
-        @ini_set('memory_limit', '1024M');
+        @ini_set('max_execution_time', '900');
+        @ini_set('memory_limit', '384M');
     }
 
+    /**
+     * @param  array{title: string, eventTitle: string, sectionTitle: string, filename: string, showYear: bool, showAward: bool}  $meta
+     * @param  array{q: string, level: string, programme: string, year: string}  $filters
+     */
     protected function writePdf(string $path, array $meta, Collection $rows, array $filters): void
     {
         $this->raiseLimits();
         File::ensureDirectoryExists(dirname($path));
 
+        if ($rows->count() <= self::PDF_CHUNK_SIZE) {
+            file_put_contents($path, $this->renderPdfChunk($meta, $rows, $filters, [
+                'stats' => $this->buildStats($rows),
+                'isContinuation' => false,
+                'rowOffset' => 0,
+                'showWatermark' => $rows->count() <= 200,
+                'forceShowReg' => $rows->contains(fn ($row) => ! empty($row->registration_number)),
+            ]));
+
+            return;
+        }
+
+        $tmpDir = $this->cacheRoot().DIRECTORY_SEPARATOR.'tmp';
+        File::ensureDirectoryExists($tmpDir);
+        $parts = [];
+        $stats = $this->buildStats($rows);
+        $logoSrc = $this->logoDataUri();
+        $generatedAt = now()->format('d M Y H:i');
+        $filterSummary = $this->filterSummary($filters);
+        $showReg = $rows->contains(fn ($row) => ! empty($row->registration_number));
+
+        try {
+            $offset = 0;
+            foreach ($rows->chunk(self::PDF_CHUNK_SIZE) as $chunkIndex => $chunk) {
+                $this->raiseLimits();
+                $partPath = $tmpDir.DIRECTORY_SEPARATOR.uniqid('pdf_'.$chunkIndex.'_', true).'.pdf';
+                file_put_contents($partPath, $this->renderPdfChunk($meta, $chunk->values(), $filters, [
+                    'stats' => $stats,
+                    'isContinuation' => $chunkIndex > 0,
+                    'rowOffset' => $offset,
+                    'showWatermark' => false,
+                    'logoSrc' => $chunkIndex === 0 ? $logoSrc : '',
+                    'generatedAt' => $generatedAt,
+                    'filterSummary' => $filterSummary,
+                    'forceShowReg' => $showReg,
+                ]));
+                $parts[] = $partPath;
+                $offset += $chunk->count();
+
+                // Free DomPDF leftovers between chunks.
+                gc_collect_cycles();
+            }
+
+            $this->mergePdfParts($parts, $path);
+        } finally {
+            foreach ($parts as $part) {
+                if (is_file($part)) {
+                    @unlink($part);
+                }
+            }
+        }
+    }
+
+    /**
+     * @param  array{title: string, eventTitle: string, sectionTitle: string, filename: string, showYear: bool, showAward: bool}  $meta
+     * @param  array{q: string, level: string, programme: string, year: string}  $filters
+     * @param  array{stats: array, isContinuation: bool, rowOffset: int, showWatermark?: bool, logoSrc?: string, generatedAt?: string, filterSummary?: string, forceShowReg?: bool}  $opts
+     */
+    protected function renderPdfChunk(array $meta, Collection $rows, array $filters, array $opts): string
+    {
         $pdf = Pdf::loadView('SmartGradu_App.pdf.people-list', [
             'title' => $meta['title'],
             'eventTitle' => $meta['eventTitle'],
             'sectionTitle' => $meta['sectionTitle'],
             'rows' => $rows,
-            'stats' => $this->buildStats($rows),
-            'filterSummary' => $this->filterSummary($filters),
-            'generatedAt' => now()->format('d M Y H:i'),
+            'stats' => $opts['stats'],
+            'filterSummary' => $opts['filterSummary'] ?? $this->filterSummary($filters),
+            'generatedAt' => $opts['generatedAt'] ?? now()->format('d M Y H:i'),
             'showYear' => $meta['showYear'],
             'showAward' => $meta['showAward'],
-            'logoSrc' => $this->logoDataUri(),
-            'showWatermark' => $rows->count() <= 200,
+            'logoSrc' => array_key_exists('logoSrc', $opts) ? $opts['logoSrc'] : $this->logoDataUri(),
+            'showWatermark' => (bool) ($opts['showWatermark'] ?? false),
+            'isContinuation' => (bool) ($opts['isContinuation'] ?? false),
+            'rowOffset' => (int) ($opts['rowOffset'] ?? 0),
+            'forceShowReg' => $opts['forceShowReg'] ?? null,
         ])
             ->setPaper('a4', 'portrait')
             ->setOption('dpi', 72)
             ->setOption('isRemoteEnabled', false)
-            ->setOption('isHtml5ParserEnabled', true);
+            ->setOption('isHtml5ParserEnabled', true)
+            ->setOption('defaultFont', 'DejaVu Sans');
 
-        file_put_contents($path, $pdf->output());
+        $binary = $pdf->output();
+        unset($pdf);
+
+        return $binary;
+    }
+
+    /**
+     * @param  list<string>  $parts
+     */
+    protected function mergePdfParts(array $parts, string $path): void
+    {
+        if (count($parts) === 1) {
+            File::move($parts[0], $path);
+
+            return;
+        }
+
+        $merger = new Merger(new TcpdiDriver);
+        foreach ($parts as $part) {
+            $merger->addFile($part);
+        }
+
+        file_put_contents($path, $merger->merge());
+        unset($merger);
+        gc_collect_cycles();
     }
 
     /**

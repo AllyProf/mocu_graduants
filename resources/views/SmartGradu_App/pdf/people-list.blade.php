@@ -168,53 +168,64 @@
 		</div>
 	@endif
 
+	@php
+		$isContinuation = !empty($isContinuation);
+		$rowOffset = (int) ($rowOffset ?? 0);
+		$showReg = isset($forceShowReg) && $forceShowReg !== null
+			? (bool) $forceShowReg
+			: $rows->contains(fn ($row) => !empty($row->registration_number));
+	@endphp
+
 	<div class="header">
-		@if(!empty($logoSrc))
+		@if(!empty($logoSrc) && ! $isContinuation)
 			<img class="header-logo" src="{{ $logoSrc }}" alt="MoCU">
 		@endif
-		<p class="uni-name">Moshi Co-operative University</p>
-		<p class="uni-event">{{ $eventTitle }}</p>
-		<p class="uni-address">P.O. Box 474, Moshi, Tanzania</p>
+		@if(! $isContinuation)
+			<p class="uni-name">Moshi Co-operative University</p>
+			<p class="uni-event">{{ $eventTitle }}</p>
+			<p class="uni-address">P.O. Box 474, Moshi, Tanzania</p>
+		@else
+			<p class="uni-event">{{ $title }} · continued</p>
+		@endif
 	</div>
 	<hr class="header-line">
 
-	<p class="report-title">{{ $title }}</p>
+	@if(! $isContinuation)
+		<p class="report-title">{{ $title }}</p>
 
-	<table class="stats">
-		<tr>
-			<td class="stat-box">
-				<span class="stat-value">{{ $stats['total'] }}</span>
-				<span class="stat-label">Total Records</span>
-			</td>
-			<td class="stat-box">
-				<span class="stat-value is-navy">{{ $stats['male'] }}</span>
-				<span class="stat-label">Male</span>
-			</td>
-			<td class="stat-box">
-				<span class="stat-value is-green">{{ $stats['female'] }}</span>
-				<span class="stat-label">Female</span>
-			</td>
-			<td class="stat-box">
-				<span class="stat-value is-yellow">{{ $stats['best'] }}</span>
-				<span class="stat-label">Best Students</span>
-			</td>
-			<td class="stat-box">
-				<span class="stat-value">{{ $stats['programmes'] }}</span>
-				<span class="stat-label">Programmes</span>
-			</td>
-			<td class="stat-box">
-				<span class="stat-value is-navy">{{ $stats['levels'] }}</span>
-				<span class="stat-label">Study Levels</span>
-			</td>
-		</tr>
-	</table>
+		<table class="stats">
+			<tr>
+				<td class="stat-box">
+					<span class="stat-value">{{ $stats['total'] }}</span>
+					<span class="stat-label">Total Records</span>
+				</td>
+				<td class="stat-box">
+					<span class="stat-value is-navy">{{ $stats['male'] }}</span>
+					<span class="stat-label">Male</span>
+				</td>
+				<td class="stat-box">
+					<span class="stat-value is-green">{{ $stats['female'] }}</span>
+					<span class="stat-label">Female</span>
+				</td>
+				<td class="stat-box">
+					<span class="stat-value is-yellow">{{ $stats['best'] }}</span>
+					<span class="stat-label">Best Students</span>
+				</td>
+				<td class="stat-box">
+					<span class="stat-value">{{ $stats['programmes'] }}</span>
+					<span class="stat-label">Programmes</span>
+				</td>
+				<td class="stat-box">
+					<span class="stat-value is-navy">{{ $stats['levels'] }}</span>
+					<span class="stat-label">Study Levels</span>
+				</td>
+			</tr>
+		</table>
 
-	<p class="meta">Generated {{ $generatedAt }}@if(!empty($filterSummary)) · {{ $filterSummary }}@endif</p>
-	<p class="section-title">{{ $sectionTitle }}</p>
+		<p class="meta">Generated {{ $generatedAt }}@if(!empty($filterSummary)) · {{ $filterSummary }}@endif</p>
+		<p class="section-title">{{ $sectionTitle }}</p>
+	@endif
 
-	@php
-		$showReg = $rows->contains(fn ($row) => !empty($row->registration_number));
-	@endphp
 	@if($rows->isEmpty())
 		<div class="empty">No records match the selected filters.</div>
 	@else
@@ -250,7 +261,7 @@
 						}
 					@endphp
 					<tr>
-						<td class="num">{{ $index + 1 }}</td>
+						<td class="num">{{ $rowOffset + $index + 1 }}</td>
 						<td>{{ $row->full_name }}</td>
 						@if($showReg)
 							<td>{{ $row->registration_number ?? '—' }}</td>

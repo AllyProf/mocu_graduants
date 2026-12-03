@@ -27,8 +27,15 @@ class CacheGraduationPdfs extends Command
             $this->info('Cleared PDF cache.');
         }
 
-        $this->info('Warming full PDF reports…');
-        $built = $pdfCache->warmFullReports($data);
+        $this->info('Warming full PDF reports in memory-safe chunks…');
+
+        try {
+            $built = $pdfCache->warmFullReports($data);
+        } catch (\Throwable $e) {
+            $this->error('PDF warm failed: '.$e->getMessage());
+
+            return self::FAILURE;
+        }
 
         foreach ($built as $type => $path) {
             $size = is_file($path) ? number_format(filesize($path) / 1024, 1).' KB' : 'n/a';

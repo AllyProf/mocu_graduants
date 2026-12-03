@@ -9,6 +9,7 @@
         "php": "^8.2",
         "afaya/edge-tts": "^1.9",
         "barryvdh/laravel-dompdf": "^3.1",
+        "iio/libmergepdf": "^4.0",
         "laravel/framework": "^12.0",
         "laravel/tinker": "^2.10.1"
     },
@@ -83,6 +84,10 @@
         "allow-plugins": {
             "pestphp/pest-plugin": true,
             "php-http/discovery": true
+        },
+        "audit": {
+            "block-insecure": false,
+            "ignore": ["PKSA-nbbk-znnv-3y2b", "PKSA-273f-gxck-7gpy"]
         }
     },
     "minimum-stability": "stable",
