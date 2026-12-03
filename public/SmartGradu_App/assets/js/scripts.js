@@ -31,5 +31,56 @@
 				window.history.back();
 			}
 		});
+
+		/* Hide bottom tab bar while the soft keyboard is open (Android WebView). */
+		(function bindKeyboardOpen() {
+			var threshold = 120;
+
+			function isEditable(el) {
+				if (!el || el === document.body || el === document.documentElement) {
+					return false;
+				}
+				var tag = (el.tagName || '').toLowerCase();
+				if (tag === 'textarea') {
+					return true;
+				}
+				if (tag === 'input') {
+					var type = (el.getAttribute('type') || 'text').toLowerCase();
+					return type !== 'button' && type !== 'submit' && type !== 'checkbox' &&
+						type !== 'radio' && type !== 'file' && type !== 'hidden' &&
+						type !== 'reset' && type !== 'image';
+				}
+				return !!el.isContentEditable;
+			}
+
+			function keyboardInset() {
+				if (!window.visualViewport) {
+					return 0;
+				}
+				var vv = window.visualViewport;
+				return Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
+			}
+
+			function sync() {
+				var typing = isEditable(document.activeElement);
+				var open = typing && keyboardInset() > threshold;
+				/* Fallback: focused field + no visualViewport support */
+				if (typing && !window.visualViewport) {
+					open = true;
+				}
+				document.body.classList.toggle('sg-keyboard-open', open);
+			}
+
+			document.addEventListener('focusin', sync);
+			document.addEventListener('focusout', function () {
+				setTimeout(sync, 80);
+			});
+			window.addEventListener('resize', sync);
+			if (window.visualViewport) {
+				window.visualViewport.addEventListener('resize', sync);
+				window.visualViewport.addEventListener('scroll', sync);
+			}
+			sync();
+		})();
 	});
 })(jQuery);

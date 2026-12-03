@@ -5,7 +5,7 @@
 <head>
 	<meta charset="utf-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
-	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=overlays-content">
 	<meta name="csrf-token" content="{{ csrf_token() }}">
 	<title>@yield('title', config('app.name') . ' | MoCU')</title>
 	<meta name="theme-color" content="#056fe7">
@@ -69,7 +69,7 @@
 	<link rel="stylesheet" href="{{ asset('SmartGradu_App/assets/css/fonts.css') }}">
 	<link rel="stylesheet" href="{{ asset('SmartGradu_App/assets/css/menu.css?v=20') }}">
 	<link rel="stylesheet" href="{{ asset('SmartGradu_App/assets/css/style.css?v=20') }}">
-	<link rel="stylesheet" href="{{ asset('SmartGradu_App/assets/css/mocu-brand.css?v=227') }}">
+	<link rel="stylesheet" href="{{ asset('SmartGradu_App/assets/css/mocu-brand.css?v=228') }}">
 	<link rel="stylesheet" href="{{ asset('SmartGradu_App/assets/css/responsive.css') }}">
 	<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet">
 	@stack('styles')
@@ -97,7 +97,7 @@
 	<script src="{{ asset('SmartGradu_App/assets/js/menu.js') }}"></script>
 	<script src="{{ asset('SmartGradu_App/assets/js/jquery.sticky.js') }}"></script>
 	<script src="{{ asset('SmartGradu_App/assets/js/scrolltopcontrol.js') }}"></script>
-	<script src="{{ asset('SmartGradu_App/assets/js/scripts.js?v=5') }}"></script>
+	<script src="{{ asset('SmartGradu_App/assets/js/scripts.js?v=6') }}"></script>
 	<script src="{{ asset('SmartGradu_App/assets/js/countdown.js?v=3') }}"></script>
 	<script src="{{ asset('SmartGradu_App/assets/js/sg-filters.js?v=42') }}"></script>
 	<script src="{{ asset('SmartGradu_App/assets/js/sg-voice.js?v=17') }}"></script>
