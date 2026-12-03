@@ -212,6 +212,9 @@
 	<p class="meta">Generated {{ $generatedAt }}@if(!empty($filterSummary)) · {{ $filterSummary }}@endif</p>
 	<p class="section-title">{{ $sectionTitle }}</p>
 
+	@php
+		$showReg = $rows->contains(fn ($row) => !empty($row->registration_number));
+	@endphp
 	@if($rows->isEmpty())
 		<div class="empty">No records match the selected filters.</div>
 	@else
@@ -220,6 +223,9 @@
 				<tr>
 					<th class="num">#</th>
 					<th>Full Name</th>
+					@if($showReg)
+						<th>Reg. No.</th>
+					@endif
 					<th>Programme</th>
 					<th>Study Level</th>
 					@if($showYear)
@@ -246,6 +252,9 @@
 					<tr>
 						<td class="num">{{ $index + 1 }}</td>
 						<td>{{ $row->full_name }}</td>
+						@if($showReg)
+							<td>{{ $row->registration_number ?? '—' }}</td>
+						@endif
 						<td>{{ $row->programme_short }}{{ !empty($row->programme) ? ' — '.$row->programme : '' }}</td>
 						<td>{{ $row->study_level }}</td>
 						@if($showYear)
@@ -261,6 +270,6 @@
 		</table>
 	@endif
 
-	<div class="footer">Moshi Co-operative University · Graduation Companion · {{ $generatedAt }}</div>
+	<div class="footer">Moshi Co-operative University · MoCU Graduation · {{ $generatedAt }}</div>
 </body>
 </html>

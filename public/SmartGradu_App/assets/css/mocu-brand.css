@@ -1,6 +1,6 @@
 /*
  |--------------------------------------------------------------------------
- | MoCU Graduation Companion — brand stylesheet
+ | MoCU Graduation — brand stylesheet
  |--------------------------------------------------------------------------
  | Colours follow MoCU institutional blue (#056fe7) and yellow (#edeb04).
  | Mobile app chrome (tabbar, sheets, pageheads) lives in the media queries below.
@@ -901,13 +901,25 @@ body.sg-body,
 }
 
 .sg-people-item-plain {
-	grid-template-columns: 36px minmax(0, 1fr) auto;
+	grid-template-columns: 36px minmax(0, 1fr);
+}
+
+.sg-people-top {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 8px;
+	width: 100%;
 }
 
 .sg-people-gender {
-	font-size: 0.78rem;
+	flex: 0 0 auto;
+	margin: 0;
+	padding: 0;
+	font-size: 0.72rem;
 	font-weight: 700;
-	color: #000000;
+	line-height: 1.2;
+	color: #5b6575;
 	white-space: nowrap;
 }
 
@@ -1754,6 +1766,7 @@ body.sg-body,
 	transform: translateY(-50%);
 	color: #000000;
 	pointer-events: none;
+	z-index: 2;
 }
 
 .sg-list-search .form-control {
@@ -1770,6 +1783,45 @@ body.sg-body,
 .sg-list-search .form-control::placeholder {
 	color: #000000;
 	opacity: 1;
+}
+
+.sg-search-ghost {
+	position: absolute;
+	left: 38px;
+	right: 12px;
+	top: 50%;
+	transform: translateY(-50%);
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	min-width: 0;
+	pointer-events: none;
+	z-index: 1;
+	overflow: hidden;
+	white-space: nowrap;
+}
+
+.sg-search-prefix {
+	flex: 0 0 auto;
+	font-size: 0.92rem;
+	font-weight: 700;
+	color: #000000;
+	line-height: 1.2;
+}
+
+.sg-search-tw {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	font-size: 0.92rem;
+	font-weight: 400;
+	line-height: 1.2;
+	color: var(--sg-blue);
+}
+
+.sg-list-search-tw.is-typing .sg-search-ghost {
+	opacity: 0;
 }
 
 .sg-list-clear {
@@ -2037,7 +2089,7 @@ body.sg-body,
 
 .sg-people-item {
 	display: grid;
-	grid-template-columns: 40px minmax(0, 1fr) auto;
+	grid-template-columns: 40px minmax(0, 1fr);
 	align-items: center;
 	column-gap: 10px;
 	padding: 12px 14px;
@@ -2068,14 +2120,33 @@ body.sg-body,
 
 .sg-people-info {
 	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
 }
 
 .sg-people-name {
 	display: block;
+	flex: 1 1 auto;
+	min-width: 0;
+	margin: 0;
 	font-size: 0.92rem;
 	font-weight: 800;
 	color: #000000;
 	line-height: 1.25;
+	overflow-wrap: anywhere;
+	word-break: break-word;
+}
+
+.sg-people-reg {
+	display: block;
+	margin: 0;
+	padding: 0;
+	font-size: 0.72rem;
+	font-weight: 600;
+	letter-spacing: 0.01em;
+	color: #056fe7;
+	line-height: 1.3;
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
@@ -2083,9 +2154,11 @@ body.sg-body,
 
 .sg-people-meta {
 	display: block;
-	margin-top: 2px;
-	font-size: 0.78rem;
-	color: #000000;
+	margin: 0;
+	padding: 0;
+	font-size: 0.74rem;
+	color: #5b6575;
+	line-height: 1.3;
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
@@ -2093,15 +2166,16 @@ body.sg-body,
 
 .sg-people-award {
 	display: inline-block;
+	align-self: flex-start;
 	max-width: 100%;
-	margin-top: 4px;
+	margin: 2px 0 0;
 	padding: 2px 8px;
 	border-radius: 999px;
 	background: rgba(237, 235, 4, 0.35);
 	color: #6d6a00;
 	font-size: 0.68rem;
 	font-weight: 700;
-	line-height: 1.4;
+	line-height: 1.3;
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
@@ -2796,7 +2870,7 @@ body.sg-body,
 	}
 
 	.sg-people-item {
-		grid-template-columns: 36px minmax(0, 1fr) auto;
+		grid-template-columns: 36px minmax(0, 1fr);
 		column-gap: 10px;
 		padding: 12px;
 		margin-bottom: 8px;
@@ -2820,9 +2894,17 @@ body.sg-body,
 		font-size: 0.9rem;
 	}
 
+	.sg-people-reg {
+		font-size: 0.7rem;
+	}
+
 	.sg-people-meta {
-		font-size: 0.74rem;
+		font-size: 0.72rem;
 		color: #5b6575;
+	}
+
+	.sg-people-gender {
+		font-size: 0.7rem;
 	}
 
 	.sg-people-stat {
@@ -3782,6 +3864,209 @@ body.sg-body,
 @media (min-width: 992px) {
 	.sg-pull-refresh {
 		display: none !important;
+	}
+}
+
+/* Best Students — tabs + list/card views */
+.sg-best-search-row {
+	margin-bottom: 12px;
+}
+
+.sg-best-tabs {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+	scrollbar-width: none;
+	margin: 0 0 14px;
+	padding: 2px 0;
+}
+
+.sg-best-tabs::-webkit-scrollbar {
+	display: none;
+}
+
+.sg-best-tab {
+	flex: 0 0 auto;
+	height: 38px;
+	padding: 0 14px;
+	border: 1px solid var(--sg-line);
+	border-radius: 8px;
+	background: var(--sg-white);
+	color: #000000;
+	font-size: 0.82rem;
+	font-weight: 700;
+	line-height: 1;
+	white-space: nowrap;
+}
+
+.sg-best-tab.is-active,
+.sg-best-tab:hover,
+.sg-best-tab:focus {
+	border-color: var(--sg-blue);
+	background: var(--sg-blue);
+	color: var(--sg-white);
+	outline: none;
+}
+
+.sg-best-list {
+	display: grid;
+	gap: 12px;
+}
+
+.sg-best-list.is-cards {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.sg-best-card {
+	display: grid;
+	grid-template-columns: 1fr;
+	justify-items: center;
+	text-align: center;
+	padding: 14px 10px 12px;
+	gap: 8px;
+	background: rgba(5, 111, 231, 0.12);
+	border: 1px solid var(--sg-blue);
+	border-radius: 16px;
+	box-shadow: 0 0 0 2px rgba(5, 111, 231, 0.28), 0 8px 18px rgba(11, 18, 32, 0.08);
+	transition: background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.sg-best-card .sg-best-copy {
+	width: 100%;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 3px;
+}
+
+.sg-best-thumb {
+	position: relative;
+	width: 68px;
+	height: 68px;
+	border-radius: 50%;
+	overflow: visible;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 auto;
+	border: 3px solid var(--sg-yellow);
+	background: #e8f1ff;
+	color: var(--sg-blue);
+	box-shadow: 0 6px 14px rgba(11, 18, 32, 0.12);
+	box-sizing: border-box;
+}
+
+.sg-best-thumb.is-male {
+	background: #e8f1ff;
+	color: #056fe7;
+}
+
+.sg-best-thumb.is-female {
+	background: #eef7f6;
+	color: #0f8f88;
+}
+
+.sg-best-thumb img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center center;
+	display: block;
+	border-radius: 50%;
+}
+
+.sg-best-thumb > .fa {
+	font-size: 1.75rem;
+	line-height: 1;
+}
+
+.sg-best-thumb .sg-best-fa-svg {
+	width: 1.8rem;
+	height: 1.8rem;
+	object-fit: contain;
+	display: block;
+}
+
+.sg-best-gender-badge {
+	position: absolute;
+	top: -4px;
+	right: -4px;
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	background: var(--sg-blue);
+	color: var(--sg-white);
+	font-size: 0.62rem;
+	font-weight: 800;
+	line-height: 1;
+	border: 2px solid var(--sg-white);
+	box-shadow: 0 2px 6px rgba(11, 18, 32, 0.18);
+}
+
+.sg-best-thumb.is-female .sg-best-gender-badge {
+	background: #0f8f88;
+}
+
+.sg-best-name {
+	display: block;
+	width: 100%;
+	margin: 0;
+	font-size: 0.86rem;
+	font-weight: 800;
+	color: #000000;
+	line-height: 1.25;
+	overflow-wrap: anywhere;
+	word-break: break-word;
+}
+
+.sg-best-card .sg-people-reg {
+	margin: 0;
+	font-size: 0.68rem;
+	line-height: 1.25;
+	max-width: 100%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.sg-best-meta {
+	display: block;
+	margin: 0;
+	font-size: 0.72rem;
+	color: #5b6575;
+	line-height: 1.25;
+}
+
+.sg-best-card .sg-people-award {
+	margin: 4px auto 0;
+	align-self: center !important;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	width: fit-content;
+	max-width: 100%;
+}
+
+.sg-best-card.is-speaking {
+	background: rgba(5, 111, 231, 0.22);
+	border-color: var(--sg-blue);
+	box-shadow: 0 0 0 3px rgba(5, 111, 231, 0.4), 0 10px 22px rgba(11, 18, 32, 0.12);
+}
+
+.sg-best-card.is-speaking .sg-best-name {
+	color: var(--sg-blue);
+}
+
+@media (min-width: 768px) {
+	.sg-best-list.is-cards {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}
 }
 

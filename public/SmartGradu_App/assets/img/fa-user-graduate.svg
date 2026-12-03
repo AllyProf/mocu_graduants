@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Compact fa-user-graduate style icon that fills a circular avatar -->
+  <g fill="#0f8f88">
+    <path d="M32 8L8 18.5 32 29l20-8.6V30h4V18.5L32 8z"/>
+    <path d="M48 21.2c0 0-1.1 7.8-1.1 11.2" stroke="#0f8f88" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <circle cx="48" cy="20" r="2"/>
+    <path d="M18 33.2V42c0 5.2 6.3 9.4 14 9.4s14-4.2 14-9.4v-8.8L32 39.2 18 33.2z"/>
+    <path d="M22 48.5c2.8 1.6 6.2 2.5 10 2.5s7.2-.9 10-2.5C40.8 52.8 36.7 56 32 56s-8.8-3.2-10-7.5z"/>
+  </g>
+</svg>

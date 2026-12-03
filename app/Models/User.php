@@ -10,7 +10,7 @@ use Illuminate\Notifications\Notifiable;
 
 /**
  * Optional Eloquent user (seeders/migrations only).
- * The public companion does not use login.
+ * MoCU Graduation does not use login.
  */
 class User extends Authenticatable
 {

@@ -6,7 +6,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
 /**
- * Graduation data access layer for MoCU Graduation Companion.
+ * Graduation data access layer for MoCU Graduation.
  *
  * All ceremony content is read from JSON under storage/app/graduation/.
  */

@@ -3,9 +3,6 @@
 @section('title', 'Best Students | ' . config('app.name'))
 
 @section('content')
-@php
-	$total = $students->count();
-@endphp
 <section class="sg-page-top sg-hero-best sg-app-pagehead">
 	<div class="container">
 		<div class="sg-pagehead-bar">
@@ -21,92 +18,149 @@
 	</div>
 </section>
 
-<section class="sg-section sg-list-page">
-	<div
-		class="container"
-		data-filter-root
-		data-per-page="10"
-		data-total-all="{{ $total }}"
-		data-voice-root
-		data-programmes-by-level='@json($programmesByLevel ?? [])'
-	>
-		<div class="sg-list-summary">
-			<span class="sg-list-summary-icon"><i class="fa fa-star"></i></span>
-			<div class="sg-list-summary-main">
-				<strong data-i18n="topPerformers">Top performers</strong>
-				<span><span data-i18n="showing">Showing</span> <b data-filter-count>{{ $total }}</b> · <span data-i18n="bestAll">Best Students All</span> <b data-filter-total>{{ $total }}</b></span>
+<section class="sg-section">
+	<div class="container" data-best-root data-voice-root>
+		@if($students->isEmpty())
+			<div class="sg-empty">
+				<p data-i18n="noBestYet">Best students will appear here soon.</p>
 			</div>
-		</div>
+		@else
+			@include('SmartGradu_App.partials.list-voice')
 
-		@include('SmartGradu_App.partials.list-voice')
-
-		<div class="sg-list-tools">
-			<div class="sg-list-search-row">
-				<div class="sg-list-search">
+			<div class="sg-list-search-row sg-best-search-row">
+				<div class="sg-list-search sg-list-search-tw">
 					<i class="fa fa-search" aria-hidden="true"></i>
-					<input type="text" id="best_q" class="form-control" data-filter-q data-i18n-placeholder="searchName" placeholder="Search name...">
-				</div>
-				<button type="button" class="sg-list-clear" data-filter-clear data-i18n="clear">Clear</button>
-			</div>
-			<div class="sg-list-filters sg-list-filters-3">
-				<select id="best_level" class="form-control sg-select2" data-filter-level data-placeholder="All levels" data-sheet-title="Study level" data-i18n-data-placeholder="allLevels" data-i18n-sheet-title="studyLevel">
-					<option value="">All levels</option>
-					@foreach($studyLevels as $level)
-						<option value="{{ $level }}">{{ $level }}</option>
-					@endforeach
-				</select>
-				<select id="best_programme" class="form-control sg-select2" data-filter-programme data-placeholder="All programmes" data-sheet-title="Programme" data-i18n-data-placeholder="allProgrammes" data-i18n-sheet-title="programme">
-					<option value="">All programmes</option>
-					@foreach($programmes as $programme)
-						<option value="{{ $programme }}">{{ $programme }}</option>
-					@endforeach
-				</select>
-				<select id="best_year" class="form-control sg-select2" data-filter-year data-placeholder="All years" data-sheet-title="Year of study" data-i18n-data-placeholder="allYears" data-i18n-sheet-title="yearOfStudy">
-					<option value="">All years</option>
-					@foreach($yearsOfStudy as $year)
-						<option value="{{ $year }}">{{ $year }}</option>
-					@endforeach
-				</select>
-			</div>
-		</div>
-
-		<div class="sg-empty" data-filter-empty style="display:none;">
-			<p data-i18n="noBestMatch">No best students match your filters.</p>
-		</div>
-
-		<div class="sg-people-list">
-			@foreach($students as $index => $student)
-				@php
-					$isOverall = ($student->best_award ?? '') === 'overall';
-					$year = $student->year_of_study ?? '';
-				@endphp
-				<article
-					class="sg-people-item sg-people-item-plain"
-					data-filter-item
-					data-voice-item
-					data-name="{{ $student->full_name }}"
-					data-year="{{ $year }}"
-					data-level="{{ $student->study_level }}"
-					data-programme="{{ $student->programme_short }}"
-					data-award="{{ $student->best_award ?? 'programme' }}"
-					data-search="{{ $student->full_name }} {{ $student->programme }} {{ $student->programme_short }} {{ $student->gender }} {{ $year }}"
-				>
-					<span class="sg-people-rank" data-row-num>{{ $index + 1 }}</span>
-					<div class="sg-people-info">
-						<strong class="sg-people-name" data-voice-name>{{ $student->full_name }}</strong>
-						<span class="sg-people-meta">{{ $student->programme_short }} · {{ $year }} · {{ $student->study_level }}</span>
-						@if($isOverall)
-							<span class="sg-people-award" data-i18n="overall">Overall</span>
-						@endif
+					<div class="sg-search-ghost" data-typewriter-ghost aria-hidden="true">
+						<span class="sg-search-prefix" data-i18n="searchPrefix">Search:</span>
+						<span class="sg-search-tw" data-typewriter-text></span>
 					</div>
-					<span class="sg-people-gender">{{ $student->gender }}</span>
-				</article>
-			@endforeach
-		</div>
+					<input
+						type="text"
+						id="best_q"
+						class="form-control"
+						data-best-q
+						data-typewriter
+						data-i18n-placeholder="searchName"
+						placeholder=""
+						autocomplete="off"
+					>
+				</div>
+				<button type="button" class="sg-list-clear" data-best-clear data-i18n="clear">Clear</button>
+			</div>
 
-		<div class="sg-load-more-wrap" data-load-more-wrap style="display:none;">
-			<button type="button" class="sg-load-more" data-load-more data-i18n-load-more="loadMore">Load more</button>
-		</div>
+			<div class="sg-best-tabs" role="tablist" aria-label="Study levels">
+				<button type="button" class="sg-best-tab is-active" data-best-tab="" role="tab" aria-selected="true" data-i18n="allLevels">All levels</button>
+				@foreach($levels as $level)
+					<button type="button" class="sg-best-tab" data-best-tab="{{ $level }}" role="tab" aria-selected="false">{{ $level }}</button>
+				@endforeach
+			</div>
+
+			<div class="sg-best-list is-cards" data-best-list>
+				@foreach($students as $student)
+					@php
+						$isOverall = ($student->best_award ?? '') === 'overall';
+						$gender = strtolower(trim((string) ($student->gender ?? '')));
+						$isFemale = $gender === 'female' || $gender === 'f';
+					@endphp
+					<article
+						class="sg-best-card"
+						data-best-item
+						data-filter-item
+						data-voice-item
+						data-level="{{ $student->study_level }}"
+						data-search="{{ $student->full_name }} {{ $student->registration_number ?? '' }} {{ $student->programme }} {{ $student->programme_short }} {{ $student->gender }}"
+					>
+						<div class="sg-best-thumb {{ $isFemale ? 'is-female' : 'is-male' }}" aria-hidden="true">
+							@if(!empty($student->image))
+								<img src="{{ asset($student->image) }}" alt="" loading="lazy">
+							@elseif($isFemale)
+								{{-- fa-user-graduate --}}
+								<img class="sg-best-fa-svg" src="{{ asset('SmartGradu_App/assets/img/fa-user-graduate.svg') }}" alt="" loading="lazy">
+							@else
+								{{-- fa-graduation-cap --}}
+								<i class="fa fa-graduation-cap" aria-hidden="true"></i>
+							@endif
+							<span class="sg-best-gender-badge" title="{{ $student->gender }}">{{ $isFemale ? 'F' : 'M' }}</span>
+						</div>
+						<div class="sg-best-copy">
+							<strong class="sg-best-name" data-voice-name>{{ $student->full_name }}</strong>
+							@if(!empty($student->registration_number))
+								<span class="sg-people-reg">{{ $student->registration_number }}</span>
+							@endif
+							<span class="sg-best-meta">{{ $student->programme_short }} · {{ $student->study_level }}</span>
+							@if($isOverall)
+								<span class="sg-people-award" data-i18n="overall">Overall</span>
+							@endif
+						</div>
+					</article>
+				@endforeach
+			</div>
+
+			<div class="sg-empty" data-best-empty style="display:none;">
+				<p data-i18n="noBestMatch">No best students match your filters.</p>
+			</div>
+		@endif
 	</div>
 </section>
 @endsection
+
+@push('scripts')
+<script>
+(function () {
+	var root = document.querySelector("[data-best-root]");
+	if (!root) return;
+
+	var tabs = root.querySelectorAll("[data-best-tab]");
+	var items = root.querySelectorAll("[data-best-item]");
+	var empty = root.querySelector("[data-best-empty]");
+	var qEl = root.querySelector("[data-best-q]");
+	var clearBtn = root.querySelector("[data-best-clear]");
+	var activeLevel = "";
+
+	function normalize(value) {
+		return String(value || "").toLowerCase().trim();
+	}
+
+	function applyFilters() {
+		var q = normalize(qEl && qEl.value);
+		var shown = 0;
+
+		items.forEach(function (item) {
+			var level = item.getAttribute("data-level") || "";
+			var search = normalize(item.getAttribute("data-search"));
+			var matchLevel = !activeLevel || level === activeLevel;
+			var matchQuery = !q || search.indexOf(q) !== -1;
+			var match = matchLevel && matchQuery;
+			item.style.display = match ? "" : "none";
+			if (match) shown += 1;
+		});
+
+		if (empty) empty.style.display = shown ? "none" : "";
+	}
+
+	tabs.forEach(function (tab) {
+		tab.addEventListener("click", function () {
+			activeLevel = tab.getAttribute("data-best-tab") || "";
+			tabs.forEach(function (btn) {
+				var active = btn === tab;
+				btn.classList.toggle("is-active", active);
+				btn.setAttribute("aria-selected", active ? "true" : "false");
+			});
+			applyFilters();
+		});
+	});
+
+	if (qEl) {
+		qEl.addEventListener("input", applyFilters);
+	}
+
+	if (clearBtn) {
+		clearBtn.addEventListener("click", function () {
+			if (qEl) qEl.value = "";
+			applyFilters();
+			if (qEl) qEl.focus();
+		});
+	}
+})();
+</script>
+@endpush

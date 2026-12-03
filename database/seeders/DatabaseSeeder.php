@@ -8,7 +8,7 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
 /**
- * Optional DB seeders. The live companion serves ceremony data from
+ * Optional DB seeders. MoCU Graduation serves ceremony data from
  * storage/app/graduation/*.json and does not require these tables.
  *
  * Run only when you intentionally use MySQL/SQLite for admin tooling:

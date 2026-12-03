@@ -170,7 +170,7 @@ class ListPdfCacheService
                 'eventTitle' => 'Graduation Ceremony · 11 December 2026',
                 'sectionTitle' => 'Best Students List',
                 'filename' => 'mocu-best-students.pdf',
-                'showYear' => true,
+                'showYear' => false,
                 'showAward' => true,
             ];
         }

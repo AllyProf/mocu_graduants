@@ -17,7 +17,6 @@ class GraduandController extends Controller
             'studyLevels' => $data->studyLevels(),
             'programmes' => $data->programmes(),
             'programmesByLevel' => $data->programmesByLevel(),
-            'yearsOfStudy' => $data->yearsOfStudy(),
         ]);
     }
 }

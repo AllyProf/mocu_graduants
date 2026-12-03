@@ -42,13 +42,17 @@
 
 		<div class="sg-list-tools">
 			<div class="sg-list-search-row">
-				<div class="sg-list-search">
+				<div class="sg-list-search sg-list-search-tw">
 					<i class="fa fa-search" aria-hidden="true"></i>
-					<input type="text" id="q" class="form-control" data-filter-q data-i18n-placeholder="searchName" placeholder="Search name...">
+					<div class="sg-search-ghost" data-typewriter-ghost aria-hidden="true">
+						<span class="sg-search-prefix" data-i18n="searchPrefix">Search:</span>
+						<span class="sg-search-tw" data-typewriter-text></span>
+					</div>
+					<input type="text" id="q" class="form-control" data-filter-q data-typewriter data-i18n-placeholder="searchName" placeholder="" autocomplete="off">
 				</div>
 				<button type="button" class="sg-list-clear" data-filter-clear data-i18n="clear">Clear</button>
 			</div>
-			<div class="sg-list-filters sg-list-filters-3">
+			<div class="sg-list-filters sg-list-filters-2">
 				<select id="study_level" class="form-control sg-select2" data-filter-level data-placeholder="All levels" data-sheet-title="Study level" data-i18n-data-placeholder="allLevels" data-i18n-sheet-title="studyLevel">
 					<option value="">All levels</option>
 					@foreach($studyLevels as $level)
@@ -59,12 +63,6 @@
 					<option value="">All programmes</option>
 					@foreach($programmes as $programme)
 						<option value="{{ $programme }}">{{ $programme }}</option>
-					@endforeach
-				</select>
-				<select id="year_of_study" class="form-control sg-select2" data-filter-year data-placeholder="All years" data-sheet-title="Year of study" data-i18n-data-placeholder="allYears" data-i18n-sheet-title="yearOfStudy">
-					<option value="">All years</option>
-					@foreach($yearsOfStudy as $year)
-						<option value="{{ $year }}">{{ $year }}</option>
 					@endforeach
 				</select>
 			</div>
@@ -84,18 +82,22 @@
 						data-name="{{ $graduand->full_name }}"
 						data-level="{{ $graduand->study_level }}"
 						data-programme="{{ $graduand->programme_short }}"
-						data-year="{{ $graduand->year_of_study ?? '' }}"
-						data-search="{{ $graduand->full_name }} {{ $graduand->programme_short }} {{ $graduand->programme }} {{ $graduand->gender }} {{ $graduand->year_of_study ?? '' }}"
+						data-search="{{ $graduand->full_name }} {{ $graduand->registration_number ?? '' }} {{ $graduand->programme_short }} {{ $graduand->programme }} {{ $graduand->gender }}"
 					>
 						<span class="sg-people-rank" data-row-num>{{ $index + 1 }}</span>
 						<div class="sg-people-info">
-							<strong class="sg-people-name" data-voice-name>{{ $graduand->full_name }}</strong>
+							<div class="sg-people-top">
+								<strong class="sg-people-name" data-voice-name>{{ $graduand->full_name }}</strong>
+								<span class="sg-people-gender">{{ $graduand->gender }}</span>
+							</div>
+							@if(!empty($graduand->registration_number))
+								<span class="sg-people-reg">{{ $graduand->registration_number }}</span>
+							@endif
 							<span class="sg-people-meta">{{ $graduand->programme_short }} · {{ $graduand->study_level }}</span>
 							@if(!empty($graduand->is_best_student))
 								<span class="sg-people-award">Best student</span>
 							@endif
 						</div>
-						<span class="sg-people-gender">{{ $graduand->gender }}</span>
 					</article>
 				@endforeach
 			</div>

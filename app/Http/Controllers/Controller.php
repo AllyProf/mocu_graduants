@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 /**
- * Base controller for MoCU Graduation Companion HTTP controllers.
+ * Base controller for MoCU Graduation HTTP controllers.
  */
 abstract class Controller
 {

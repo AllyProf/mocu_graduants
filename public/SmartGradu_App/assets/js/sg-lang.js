@@ -1,5 +1,5 @@
 /**
- * MoCU Graduation Companion — English / Kiswahili language packs.
+ * MoCU Graduation — English / Kiswahili language packs.
  * Applies translations via [data-i18n] attributes and persists choice in localStorage.
  */
 (function () {
@@ -76,7 +76,8 @@
 			ceremonyList: "Ceremony list",
 			topPerformers: "Top performers",
 			quickContacts: "Quick contacts",
-			searchName: "Search name...",
+			searchName: "Search name or reg...",
+			searchPrefix: "Search:",
 			searchEvents: "Search events or venues...",
 			search: "Search...",
 			clear: "Clear",
@@ -122,9 +123,10 @@
 			complaintFailed: "Could not send your complaint. Please try again.",
 			noGraduandsMatch: "No graduands match your filters.",
 			noBestMatch: "No best students match your filters.",
+			noBestYet: "Best students will appear here soon.",
 		},
 		sw: {
-			appName: "Mahafali ya MoCU",
+			appName: "MoCU Graduation",
 			uniName: "Chuo Kikuu cha Ushirika Moshi",
 			gradDay: "Siku ya Mahafali · 11 Des 2026",
 			home: "Nyumbani",
@@ -185,10 +187,11 @@
 			captionSupport: "Msaada",
 			captionWatch: "Tazama Mtandaoni",
 			captionCampus: "Ramani ya Chuo",
-			ceremonyList: "Orodha ya mahafali",
+			ceremonyList: "Orodha ya wahitimu",
 			topPerformers: "Wenye utendaji bora",
 			quickContacts: "Mawasiliano ya haraka",
-			searchName: "Tafuta jina...",
+			searchName: "Tafuta jina au namba...",
+			searchPrefix: "Tafuta:",
 			searchEvents: "Tafuta matukio au maeneo...",
 			search: "Tafuta...",
 			clear: "Futa",
@@ -234,6 +237,7 @@
 			complaintFailed: "Imeshindikana kutuma malalamiko. Jaribu tena.",
 			noGraduandsMatch: "Hakuna wahitimu wanaolingana na vichujio vyako.",
 			noBestMatch: "Hakuna wanafunzi bora wanaolingana na vichujio vyako.",
+			noBestYet: "Wanafunzi bora wataonekana hapa hivi karibuni.",
 		},
 	};
 
@@ -272,6 +276,10 @@
 
 	function applyPlaceholders(pack) {
 		document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
+			if (el.hasAttribute("data-typewriter")) {
+				el.setAttribute("placeholder", "");
+				return;
+			}
 			var key = el.getAttribute("data-i18n-placeholder");
 			if (pack[key]) el.setAttribute("placeholder", pack[key]);
 		});

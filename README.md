@@ -1,6 +1,6 @@
-# MoCU Graduation Companion
+# MoCU Graduation
 
-Mobile-first graduation companion for **Moshi Co-operative University (MoCU)**.
+Mobile-first graduation app for **Moshi Co-operative University (MoCU)**.
 
 Public ceremony pages: graduand lists, best students, timetable, venues, leadership gallery, photo memories, live stream, help, and voice TTS.
 
@@ -9,7 +9,7 @@ Public ceremony pages: graduand lists, best students, timetable, venues, leaders
 - PHP 8.2+ / Laravel 12
 - Blade views (`resources/views/SmartGradu_App`)
 - Front-end assets (`public/SmartGradu_App/assets`)
-- JSON data store (`storage/app/graduation`) — **no database required for the companion**
+- JSON data store (`storage/app/graduation`) — **no database required**
 
 ## Application structure
 

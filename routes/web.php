@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
-| MoCU Graduation Companion — web routes
+| MoCU Graduation — web routes
 |--------------------------------------------------------------------------
 | Data   : storage/app/graduation/*.json
 | Views  : resources/views/SmartGradu_App

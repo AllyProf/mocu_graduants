@@ -1,5 +1,5 @@
 /**
- * MoCU Graduation Companion — list filters, PDF download, complaints.
+ * MoCU Graduation — list filters, PDF download, complaints.
  *
  * Responsibilities:
  * - Client-side filtering for graduands / best students / timetable
@@ -772,6 +772,139 @@
 		applyListFilter(root, true);
 	}
 
+	function collectTypewriterPhrases(root) {
+		var names = [];
+		var regs = [];
+		var seen = {};
+		var scope = root || document;
+
+		scope.querySelectorAll("[data-filter-item], [data-best-item]").forEach(function (item) {
+			var nameEl = item.querySelector("[data-voice-name], .sg-best-name, .sg-people-name");
+			var regEl = item.querySelector(".sg-people-reg");
+			var name = nameEl ? String(nameEl.textContent || "").trim() : "";
+			var reg = regEl ? String(regEl.textContent || "").trim() : "";
+
+			if (name && !seen["n:" + name]) {
+				seen["n:" + name] = true;
+				names.push(name);
+			}
+			if (reg && !seen["r:" + reg]) {
+				seen["r:" + reg] = true;
+				regs.push(reg);
+			}
+		});
+
+		var phrases = [];
+		var i = 0;
+		while (phrases.length < 10 && (i < names.length || i < regs.length)) {
+			if (i < names.length) phrases.push(names[i]);
+			if (i < regs.length) phrases.push(regs[i]);
+			i += 1;
+		}
+
+		if (!phrases.length) {
+			phrases = ["ASTERIA MBOYELWA", "MoCU/PGD-SACCOS-D/224/24", "BALBOA DANIEL MOSHI"];
+		}
+		return phrases;
+	}
+
+	function bindTypewriterPlaceholders() {
+		document.querySelectorAll("[data-typewriter]").forEach(function (input) {
+			if (!input || input._sgTypewriterBound) return;
+			input._sgTypewriterBound = true;
+
+			var root = input.closest("[data-filter-root], [data-best-root]") || document;
+			var wrap = input.closest(".sg-list-search");
+			var textEl = wrap ? wrap.querySelector("[data-typewriter-text]") : null;
+			var phrases = collectTypewriterPhrases(root);
+			var phraseIndex = 0;
+			var charIndex = 0;
+			var deleting = false;
+			var timer = null;
+
+			function hasValue() {
+				return String(input.value || "").trim() !== "";
+			}
+
+			function shouldPause() {
+				return document.activeElement === input || hasValue();
+			}
+
+			function syncGhostVisibility() {
+				if (!wrap) return;
+				wrap.classList.toggle("is-typing", shouldPause());
+			}
+
+			function stop() {
+				if (timer) {
+					clearTimeout(timer);
+					timer = null;
+				}
+			}
+
+			function setTwText(value) {
+				if (textEl) textEl.textContent = value;
+			}
+
+			function tick() {
+				stop();
+				syncGhostVisibility();
+
+				if (shouldPause()) {
+					setTwText("");
+					timer = setTimeout(tick, 400);
+					return;
+				}
+
+				var phrase = phrases[phraseIndex] || "";
+				if (!phrase) {
+					timer = setTimeout(tick, 800);
+					return;
+				}
+
+				if (!deleting) {
+					charIndex += 1;
+					setTwText(phrase.slice(0, charIndex));
+					if (charIndex >= phrase.length) {
+						deleting = true;
+						timer = setTimeout(tick, 1400);
+						return;
+					}
+					timer = setTimeout(tick, 70);
+					return;
+				}
+
+				charIndex -= 1;
+				setTwText(phrase.slice(0, Math.max(charIndex, 0)));
+				if (charIndex <= 0) {
+					deleting = false;
+					phraseIndex = (phraseIndex + 1) % phrases.length;
+					timer = setTimeout(tick, 380);
+					return;
+				}
+				timer = setTimeout(tick, 38);
+			}
+
+			input.addEventListener("focus", syncGhostVisibility);
+			input.addEventListener("blur", function () {
+				syncGhostVisibility();
+				if (!hasValue()) {
+					charIndex = 0;
+					deleting = false;
+				}
+			});
+			input.addEventListener("input", syncGhostVisibility);
+
+			if (!phrases.length) {
+				phrases = ["ASTERIA MBOYELWA", "MoCU/PGD-SACCOS-D/224/24"];
+			}
+
+			input.setAttribute("placeholder", "");
+			syncGhostVisibility();
+			tick();
+		});
+	}
+
 	/** Attach input/change handlers for every [data-filter-root] on the page. */
 	function bindFilters() {
 		document.querySelectorAll("[data-filter-root]").forEach(function (root) {
@@ -995,6 +1128,7 @@
 		// PDF first so download toast always works even if later boot steps fail.
 		safeBoot(bindPdfDownload);
 		safeBoot(bindFilters);
+		safeBoot(bindTypewriterPlaceholders);
 		safeBoot(bindPhoneDigits);
 		safeBoot(bindComplaintForms);
 		safeBoot(bindVenueRouter);

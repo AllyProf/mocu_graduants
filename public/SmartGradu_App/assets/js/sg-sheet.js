@@ -1,5 +1,5 @@
 /**
- * MoCU Graduation Companion — mobile bottom-sheet select UI.
+ * MoCU Graduation — mobile bottom-sheet select UI.
  * Replaces native <select> pickers on small screens with a searchable sheet.
  */
 (function () {

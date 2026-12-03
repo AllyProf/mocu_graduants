@@ -5,11 +5,11 @@ use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 
 /**
- * Laravel application bootstrap for MoCU Graduation Companion.
+ * Laravel application bootstrap for MoCU Graduation.
  *
  * - Web routes: routes/web.php
  * - Health check: /up
- * - Ceremony companion is public; auth redirects go home.
+ * - MoCU Graduation is public; auth redirects go home.
  */
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
