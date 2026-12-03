@@ -111,6 +111,14 @@ class GraduationData
                     return $levelCmp;
                 }
 
+                // Keep programmes in catalogue order (highest → lowest; PGD before Bachelor…).
+                $progCmp = $this->programmeRank($a->programme_short ?? null)
+                    <=> $this->programmeRank($b->programme_short ?? null);
+
+                if ($progCmp !== 0) {
+                    return $progCmp;
+                }
+
                 return strnatcasecmp((string) ($a->full_name ?? ''), (string) ($b->full_name ?? ''));
             })
             ->values();
@@ -167,7 +175,7 @@ class GraduationData
         }
 
         foreach ($grouped as $level => $codes) {
-            natcasesort($codes);
+            usort($codes, fn ($a, $b) => $this->programmeRank($a) <=> $this->programmeRank($b));
             $grouped[$level] = array_values($codes);
         }
 
@@ -182,6 +190,32 @@ class GraduationData
         $rank = array_search($level, $this->preferredStudyLevels, true);
 
         return $rank === false ? 999 : (int) $rank;
+    }
+
+    /**
+     * Programme order from programmes.json (PhD/Masters/PGD… down the file).
+     * Unknown codes sort after the catalogue.
+     */
+    public function programmeRank(?string $short): int
+    {
+        static $ranks = null;
+
+        if ($ranks === null) {
+            $ranks = [];
+            foreach ($this->read('programmes.json') as $index => $row) {
+                if (! is_array($row)) {
+                    continue;
+                }
+                $code = strtolower(trim((string) ($row['short'] ?? '')));
+                if ($code !== '' && ! isset($ranks[$code])) {
+                    $ranks[$code] = (int) $index;
+                }
+            }
+        }
+
+        $key = strtolower(trim((string) $short));
+
+        return $key !== '' && isset($ranks[$key]) ? $ranks[$key] : 9999;
     }
 
     /**
@@ -254,7 +288,7 @@ class GraduationData
                     return $cmp;
                 }
 
-                return strnatcasecmp((string) $a->short, (string) $b->short);
+                return $this->programmeRank($a->short) <=> $this->programmeRank($b->short);
             })
             ->values();
     }
