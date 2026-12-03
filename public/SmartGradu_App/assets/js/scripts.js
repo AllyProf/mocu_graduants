@@ -32,10 +32,12 @@
 			}
 		});
 
-		/* Hide bottom tab bar while the soft keyboard is open (Android WebView). */
+		/*
+		 * Hide bottom tab bar while typing.
+		 * Flutter/Android WebViews often resize the WebView with the keyboard, so
+		 * visualViewport inset stays ~0 — focus is the reliable signal.
+		 */
 		(function bindKeyboardOpen() {
-			var threshold = 120;
-
 			function isEditable(el) {
 				if (!el || el === document.body || el === document.documentElement) {
 					return false;
@@ -48,38 +50,20 @@
 					var type = (el.getAttribute('type') || 'text').toLowerCase();
 					return type !== 'button' && type !== 'submit' && type !== 'checkbox' &&
 						type !== 'radio' && type !== 'file' && type !== 'hidden' &&
-						type !== 'reset' && type !== 'image';
+						type !== 'reset' && type !== 'image' && type !== 'range' &&
+						type !== 'color';
 				}
 				return !!el.isContentEditable;
 			}
 
-			function keyboardInset() {
-				if (!window.visualViewport) {
-					return 0;
-				}
-				var vv = window.visualViewport;
-				return Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
-			}
-
 			function sync() {
-				var typing = isEditable(document.activeElement);
-				var open = typing && keyboardInset() > threshold;
-				/* Fallback: focused field + no visualViewport support */
-				if (typing && !window.visualViewport) {
-					open = true;
-				}
-				document.body.classList.toggle('sg-keyboard-open', open);
+				document.body.classList.toggle('sg-keyboard-open', isEditable(document.activeElement));
 			}
 
-			document.addEventListener('focusin', sync);
+			document.addEventListener('focusin', sync, true);
 			document.addEventListener('focusout', function () {
-				setTimeout(sync, 80);
-			});
-			window.addEventListener('resize', sync);
-			if (window.visualViewport) {
-				window.visualViewport.addEventListener('resize', sync);
-				window.visualViewport.addEventListener('scroll', sync);
-			}
+				setTimeout(sync, 50);
+			}, true);
 			sync();
 		})();
 	});

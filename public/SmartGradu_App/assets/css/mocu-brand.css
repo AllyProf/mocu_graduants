@@ -3129,14 +3129,20 @@ body.sg-body,
 		transition: transform 0.18s ease, opacity 0.18s ease;
 	}
 
-	/* Soft keyboard open: tuck tab bar away so it is not pushed above the keys */
-	body.sg-keyboard-open .sg-tabbar {
-		transform: translateY(110%);
+	/*
+	 * Soft keyboard / focused search: hide tab bar.
+	 * :has() covers browsers without our JS class; class covers older WebViews.
+	 */
+	body.sg-keyboard-open .sg-tabbar,
+	body:has(input:focus, textarea:focus, select:focus, [contenteditable="true"]:focus) .sg-tabbar {
+		transform: translateY(120%);
 		opacity: 0;
+		visibility: hidden;
 		pointer-events: none;
 	}
 
-	body.sg-keyboard-open .sg-voice-fab {
+	body.sg-keyboard-open .sg-voice-fab,
+	body:has(input:focus, textarea:focus, select:focus, [contenteditable="true"]:focus) .sg-voice-fab {
 		visibility: hidden;
 		pointer-events: none;
 	}
