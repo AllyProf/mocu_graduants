@@ -14,7 +14,7 @@
 		en: {
 			appName: "MoCU Graduation",
 			uniName: "Moshi Co-operative University (MoCU)",
-			gradDay: "Graduation Day · 11 Dec 2026",
+			gradDay: "12th Graduation Ceremony · 11 Dec 2026",
 			home: "Home",
 			graduands: "Graduands",
 			bestStudents: "Best Students",
@@ -128,7 +128,7 @@
 		sw: {
 			appName: "MoCU Graduation",
 			uniName: "Chuo Kikuu cha Ushirika Moshi",
-			gradDay: "Siku ya Mahafali · 11 Des 2026",
+			gradDay: "Sherehe ya 12 ya Mahafali · 11 Des 2026",
 			home: "Nyumbani",
 			graduands: "Wahitimu",
 			bestStudents: "Wanafunzi Bora",

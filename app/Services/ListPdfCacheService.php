@@ -33,6 +33,7 @@ class ListPdfCacheService
         $path = $this->cachePath($type, $filters);
 
         if (! is_file($path)) {
+            $this->raiseLimits();
             $rows = $this->rowsFor($type, $data, $filters);
             $this->writePdf($path, $meta, $rows, $filters);
         }
@@ -50,6 +51,7 @@ class ListPdfCacheService
      */
     public function warmFullReports(GraduationData $data): array
     {
+        $this->raiseLimits();
         $built = [];
 
         foreach ([self::TYPE_GRADUANDS, self::TYPE_BEST_STUDENTS] as $type) {
@@ -189,8 +191,22 @@ class ListPdfCacheService
      * @param  array{title: string, eventTitle: string, sectionTitle: string, filename: string, showYear: bool, showAward: bool}  $meta
      * @param  array{q: string, level: string, programme: string, year: string}  $filters
      */
+    /**
+     * DomPDF on full graduand lists can exceed default 30s / low memory caps.
+     */
+    protected function raiseLimits(): void
+    {
+        if (function_exists('set_time_limit')) {
+            @set_time_limit(300);
+        }
+
+        @ini_set('max_execution_time', '300');
+        @ini_set('memory_limit', '512M');
+    }
+
     protected function writePdf(string $path, array $meta, Collection $rows, array $filters): void
     {
+        $this->raiseLimits();
         File::ensureDirectoryExists(dirname($path));
 
         $pdf = Pdf::loadView('SmartGradu_App.pdf.people-list', [
