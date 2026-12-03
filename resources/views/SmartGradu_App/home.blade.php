@@ -20,7 +20,7 @@
 				<img class="sg-countdown-banner-img" src="{{ asset('SmartGradu_App/assets/img/mocu_image2.jpeg') }}" alt="">
 				<span class="sg-countdown-banner-shade" aria-hidden="true"></span>
 				<div class="sg-countdown-banner-body">
-					<span class="sg-countdown-banner-label" data-i18n="gradDay">12th Graduation Ceremony · 11 Dec 2026</span>
+					<span class="sg-countdown-banner-label" data-i18n="gradDay" data-i18n-html="gradDay">12<sup>th</sup> Graduation Ceremony · 11 Dec 2026</span>
 					@include('SmartGradu_App.partials.countdown')
 				</div>
 			</div>

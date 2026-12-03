@@ -14,7 +14,7 @@
 		en: {
 			appName: "MoCU Graduation",
 			uniName: "Moshi Co-operative University (MoCU)",
-			gradDay: "12th Graduation Ceremony · 11 Dec 2026",
+			gradDay: "12<sup>th</sup> Graduation Ceremony · 11 Dec 2026",
 			home: "Home",
 			graduands: "Graduands",
 			bestStudents: "Best Students",
@@ -310,7 +310,12 @@
 
 		document.querySelectorAll("[data-i18n]").forEach(function (el) {
 			var key = el.getAttribute("data-i18n");
-			if (pack[key]) el.textContent = pack[key];
+			if (!pack[key]) return;
+			if (el.hasAttribute("data-i18n-html")) {
+				el.innerHTML = pack[key];
+			} else {
+				el.textContent = pack[key];
+			}
 		});
 
 		applyPlaceholders(pack);

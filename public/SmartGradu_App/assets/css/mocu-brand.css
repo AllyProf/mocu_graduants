@@ -567,6 +567,15 @@ body.sg-body,
 	text-shadow: none;
 }
 
+.sg-countdown-banner-label sup {
+	font-size: 0.62em;
+	font-weight: 700;
+	line-height: 0;
+	vertical-align: super;
+	position: relative;
+	top: -0.15em;
+}
+
 .sg-dash-countdown .sg-countdown {
 	display: grid;
 	grid-template-columns: repeat(4, minmax(0, 1fr));
