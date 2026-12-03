@@ -241,9 +241,7 @@
 		return matched;
 	}
 
-	function renderLoadMore(root, visible, total) {
-		var wrap = root.querySelector("[data-load-more-wrap]");
-		var btn = root.querySelector("[data-load-more]");
+	function renderLoadMoreTarget(wrap, btn, visible, total) {
 		if (!wrap || !btn) return;
 
 		if (visible >= total) {
@@ -258,21 +256,51 @@
 		btn.textContent = label + " (" + remaining + ")";
 	}
 
+	function renderLoadMore(root, visible, total) {
+		renderLoadMoreTarget(
+			root.querySelector('[data-load-more-wrap="list"], [data-load-more-wrap]:not([data-load-more-wrap="overall"])'),
+			root.querySelector('[data-load-more="list"], [data-load-more]:not([data-load-more="overall"])'),
+			visible,
+			total
+		);
+	}
+
 	function applyListFilter(root, resetVisible) {
 		var matched = getMatchedRows(root);
 		var perPage = parseInt(root.getAttribute("data-per-page") || "10", 10);
 		if (perPage < 1) perPage = 10;
+		var overallPerPage = parseInt(root.getAttribute("data-per-page-overall") || String(perPage), 10);
+		if (overallPerPage < 1) overallPerPage = perPage;
+
+		var hasBestSplit = !!root.querySelector("[data-best-overall], [data-best-section]");
+		var overallMatched = [];
+		var listMatched = [];
+		matched.forEach(function (row) {
+			if (row.hasAttribute("data-best-overall") || normalize(row.getAttribute("data-award")) === "overall") {
+				overallMatched.push(row);
+			} else {
+				listMatched.push(row);
+			}
+		});
+
+		var pageSource = hasBestSplit ? listMatched : matched;
 
 		var visibleLimit = parseInt(root.getAttribute("data-visible-count") || String(perPage), 10);
+		var overallLimit = parseInt(root.getAttribute("data-visible-overall") || String(overallPerPage), 10);
 		if (resetVisible) {
 			visibleLimit = perPage;
+			overallLimit = overallPerPage;
 		}
 		if (visibleLimit < perPage) visibleLimit = perPage;
-		if (visibleLimit > matched.length) visibleLimit = matched.length;
+		if (overallLimit < overallPerPage) overallLimit = overallPerPage;
+		if (visibleLimit > pageSource.length) visibleLimit = pageSource.length;
+		if (overallLimit > overallMatched.length) overallLimit = overallMatched.length;
 
 		root.setAttribute("data-visible-count", String(visibleLimit));
+		root.setAttribute("data-visible-overall", String(overallLimit));
 
 		var visibleCount = 0;
+		var overallVisible = 0;
 		var gpaSum = 0;
 		var gpaCount = 0;
 
@@ -280,7 +308,20 @@
 			row.style.display = "none";
 		});
 
-		matched.forEach(function (row, index) {
+		if (hasBestSplit) {
+			// Horizontal overall strip shows every matched card (scroll instead of paging).
+			overallMatched.forEach(function (row) {
+				var gpa = parseFloat(row.getAttribute("data-gpa"));
+				if (!isNaN(gpa)) {
+					gpaSum += gpa;
+					gpaCount += 1;
+				}
+				row.style.display = "";
+				overallVisible += 1;
+			});
+		}
+
+		pageSource.forEach(function (row, index) {
 			var gpa = parseFloat(row.getAttribute("data-gpa"));
 			if (!isNaN(gpa)) {
 				gpaSum += gpa;
@@ -299,6 +340,12 @@
 
 		root.querySelectorAll("[data-filter-count]").forEach(function (el) {
 			el.textContent = String(matched.length);
+		});
+		root.querySelectorAll("[data-best-overall-count]").forEach(function (el) {
+			el.textContent = String(overallMatched.length);
+		});
+		root.querySelectorAll("[data-best-list-count]").forEach(function (el) {
+			el.textContent = String(listMatched.length);
 		});
 
 		var totalAll = parseInt(root.getAttribute("data-total-all") || "0", 10);
@@ -319,9 +366,24 @@
 			empty.style.display = matched.length ? "none" : "";
 		}
 
+		// Hide overall / programme sections when no visible rows remain inside them.
+		root.querySelectorAll("[data-best-section]").forEach(function (section) {
+			var anyVisible = false;
+			section.querySelectorAll("[data-filter-item]").forEach(function (row) {
+				if (row.style.display !== "none") anyVisible = true;
+			});
+			section.style.display = anyVisible ? "" : "none";
+		});
+
 		syncPdfLink(root);
 
-		renderLoadMore(root, visibleCount, matched.length);
+		renderLoadMoreTarget(
+			root.querySelector('[data-load-more-wrap="overall"]'),
+			root.querySelector('[data-load-more="overall"]'),
+			overallVisible,
+			overallMatched.length
+		);
+		renderLoadMore(root, visibleCount, pageSource.length);
 	}
 
 	function syncComplaintPanel(root, matchedCount, q) {
@@ -770,10 +832,17 @@
 		});
 	}
 
-	function loadMore(root) {
-		var perPage = parseInt(root.getAttribute("data-per-page") || "10", 10);
-		var visibleLimit = parseInt(root.getAttribute("data-visible-count") || String(perPage), 10);
-		root.setAttribute("data-visible-count", String(visibleLimit + perPage));
+	function loadMore(root, kind) {
+		if (kind === "overall") {
+			var overallPerPage = parseInt(root.getAttribute("data-per-page-overall") || "4", 10);
+			if (overallPerPage < 1) overallPerPage = 4;
+			var overallLimit = parseInt(root.getAttribute("data-visible-overall") || String(overallPerPage), 10);
+			root.setAttribute("data-visible-overall", String(overallLimit + overallPerPage));
+		} else {
+			var perPage = parseInt(root.getAttribute("data-per-page") || "10", 10);
+			var visibleLimit = parseInt(root.getAttribute("data-visible-count") || String(perPage), 10);
+			root.setAttribute("data-visible-count", String(visibleLimit + perPage));
+		}
 		applyListFilter(root, false);
 	}
 
@@ -972,12 +1041,11 @@
 				});
 			});
 
-			var loadMoreBtn = root.querySelector("[data-load-more]");
-			if (loadMoreBtn) {
+			root.querySelectorAll("[data-load-more]").forEach(function (loadMoreBtn) {
 				loadMoreBtn.addEventListener("click", function () {
-					loadMore(root);
+					loadMore(root, loadMoreBtn.getAttribute("data-load-more") || "list");
 				});
-			}
+			});
 
 			syncSmartFilters(root);
 			applyListFilter(root, true);
