@@ -99,7 +99,7 @@
 	<script src="{{ asset('SmartGradu_App/assets/js/scrolltopcontrol.js') }}"></script>
 	<script src="{{ asset('SmartGradu_App/assets/js/scripts.js?v=7') }}"></script>
 	<script src="{{ asset('SmartGradu_App/assets/js/countdown.js?v=3') }}"></script>
-	<script src="{{ asset('SmartGradu_App/assets/js/sg-filters.js?v=42') }}"></script>
+	<script src="{{ asset('SmartGradu_App/assets/js/sg-filters.js?v=43') }}"></script>
 	<script src="{{ asset('SmartGradu_App/assets/js/sg-voice.js?v=17') }}"></script>
 	<script src="{{ asset('SmartGradu_App/assets/js/sg-sheet.js?v=5') }}"></script>
 	<script src="{{ asset('SmartGradu_App/assets/js/sg-lang.js?v=43') }}"></script>

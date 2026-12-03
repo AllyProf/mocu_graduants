@@ -26,6 +26,25 @@
 		phd: ["First Year", "Second Year", "Third Year"],
 	};
 
+	/** Highest → lowest study levels for programme filter order. */
+	var LEVEL_ORDER = [
+		"PhD",
+		"Masters",
+		"Postgraduate Diploma",
+		"Bachelor Degree",
+		"Diploma",
+		"Ordinary Diploma",
+		"Certificate",
+	];
+
+	function levelOrderIndex(levelName) {
+		var wanted = normalize(levelName);
+		for (var i = 0; i < LEVEL_ORDER.length; i++) {
+			if (normalize(LEVEL_ORDER[i]) === wanted) return i;
+		}
+		return 999;
+	}
+
 	function setSelectOptions(select, values, emptyLabel) {
 		if (!select) return;
 		var current = select.value || "";
@@ -68,15 +87,20 @@
 		if (!map || typeof map !== "object") return [];
 
 		if (!levelRaw) {
-			var all = {};
-			Object.keys(map).forEach(function (key) {
+			// Flatten PhD → … → Certificate, keeping catalogue order (not A–Z).
+			var seen = {};
+			var list = [];
+			var keys = Object.keys(map).sort(function (a, b) {
+				return levelOrderIndex(a) - levelOrderIndex(b);
+			});
+			keys.forEach(function (key) {
 				(map[key] || []).forEach(function (code) {
-					if (code) all[code] = true;
+					if (!code || seen[code]) return;
+					seen[code] = true;
+					list.push(code);
 				});
 			});
-			return Object.keys(all).sort(function (a, b) {
-				return a.localeCompare(b, undefined, { sensitivity: "base" });
-			});
+			return list;
 		}
 
 		var wanted = normalize(levelRaw);
@@ -84,9 +108,8 @@
 			return normalize(key) === wanted;
 		});
 		if (!matchKey) return [];
-		return (map[matchKey] || []).slice().sort(function (a, b) {
-			return a.localeCompare(b, undefined, { sensitivity: "base" });
-		});
+		// Keep server catalogue order within the level.
+		return (map[matchKey] || []).slice();
 	}
 
 	var smartSyncLock = false;
@@ -131,11 +154,18 @@
 				if (y) yearsInData[y] = true;
 			});
 
-			// Prefer official catalogue for the chosen level; fall back to row data.
+			// Prefer official catalogue for the chosen level; fall back to row/DOM order.
 			var programmeList = catalogueProgrammesForLevel(root, levelRaw);
 			if (!programmeList.length) {
-				programmeList = Object.keys(programmesInData).sort(function (a, b) {
-					return a.localeCompare(b, undefined, { sensitivity: "base" });
+				var seenProg = {};
+				programmeList = [];
+				items.forEach(function (row) {
+					var rowLevel = normalize(row.getAttribute("data-level"));
+					if (level && rowLevel !== level) return;
+					var p = String(row.getAttribute("data-programme") || "").trim();
+					if (!p || seenProg[p] || !programmesInData[p]) return;
+					seenProg[p] = true;
+					programmeList.push(p);
 				});
 			} else if (year) {
 				// When a year is chosen, keep catalogue codes that also appear in that year of data.
