@@ -197,11 +197,11 @@ class ListPdfCacheService
     protected function raiseLimits(): void
     {
         if (function_exists('set_time_limit')) {
-            @set_time_limit(300);
+            @set_time_limit(600);
         }
 
-        @ini_set('max_execution_time', '300');
-        @ini_set('memory_limit', '512M');
+        @ini_set('max_execution_time', '600');
+        @ini_set('memory_limit', '1024M');
     }
 
     protected function writePdf(string $path, array $meta, Collection $rows, array $filters): void
@@ -220,7 +220,12 @@ class ListPdfCacheService
             'showYear' => $meta['showYear'],
             'showAward' => $meta['showAward'],
             'logoSrc' => $this->logoDataUri(),
-        ])->setPaper('a4', 'portrait');
+            'showWatermark' => $rows->count() <= 200,
+        ])
+            ->setPaper('a4', 'portrait')
+            ->setOption('dpi', 72)
+            ->setOption('isRemoteEnabled', false)
+            ->setOption('isHtml5ParserEnabled', true);
 
         file_put_contents($path, $pdf->output());
     }
@@ -304,13 +309,21 @@ class ListPdfCacheService
 
     protected function logoDataUri(): string
     {
-        $path = public_path('SmartGradu_App/assets/img/mocu_logo_clear.png');
+        // Prefer the smaller nav logo — the clear PNG is ~1.1MB and OOMs DomPDF on full lists.
+        $candidates = [
+            public_path('SmartGradu_App/assets/img/mocu_logo_nav.png'),
+            public_path('SmartGradu_App/assets/img/mocu_logo_clear.png'),
+        ];
 
-        if (! is_file($path)) {
-            $path = public_path('SmartGradu_App/assets/img/mocu_logo_nav.png');
+        $path = '';
+        foreach ($candidates as $candidate) {
+            if (is_file($candidate)) {
+                $path = $candidate;
+                break;
+            }
         }
 
-        if (! is_file($path)) {
+        if ($path === '') {
             return '';
         }
 

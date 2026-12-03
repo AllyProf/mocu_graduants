@@ -162,7 +162,7 @@
 	</style>
 </head>
 <body>
-	@if(!empty($logoSrc))
+	@if(!empty($logoSrc) && !empty($showWatermark))
 		<div class="watermark">
 			<img src="{{ $logoSrc }}" alt="">
 		</div>
@@ -255,7 +255,7 @@
 						@if($showReg)
 							<td>{{ $row->registration_number ?? '—' }}</td>
 						@endif
-						<td>{{ $row->programme_short }}{{ !empty($row->programme) ? ' — '.$row->programme : '' }}</td>
+						<td>{{ $row->programme_short }}</td>
 						<td>{{ $row->study_level }}</td>
 						@if($showYear)
 							<td>{{ $row->year_of_study ?? '—' }}</td>
