@@ -34,7 +34,7 @@
 			<span class="sg-list-summary-icon"><i class="fa fa-graduation-cap"></i></span>
 			<div class="sg-list-summary-main">
 				<strong data-i18n="ceremonyList">Ceremony list</strong>
-				<span><span data-i18n="showing">Showing</span> <b data-filter-count>{{ $total }}</b> · <span data-i18n="graduandsAll">Graduands All</span> <b data-filter-total>{{ $total }}</b></span>
+				<span><span data-i18n="showing">Showing</span> <b data-filter-count>{{ min(10, $total) }}</b> <span data-i18n="of">of</span> <b data-filter-total>{{ $total }}</b></span>
 			</div>
 		</div>
 

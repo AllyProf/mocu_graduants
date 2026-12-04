@@ -339,6 +339,10 @@
 		});
 
 		root.querySelectorAll("[data-filter-count]").forEach(function (el) {
+			// Visible rows on screen (respects load-more paging).
+			el.textContent = String(visibleCount + overallVisible);
+		});
+		root.querySelectorAll("[data-filter-matched]").forEach(function (el) {
 			el.textContent = String(matched.length);
 		});
 		root.querySelectorAll("[data-best-overall-count]").forEach(function (el) {
@@ -353,7 +357,8 @@
 			totalAll = root.querySelectorAll("[data-filter-item]").length;
 		}
 		root.querySelectorAll("[data-filter-total]").forEach(function (el) {
-			el.textContent = String(totalAll);
+			// Matching rows for current search/filters (e.g. Showing 8 of 55).
+			el.textContent = String(matched.length || totalAll);
 		});
 
 		var avgEl = root.querySelector("[data-filter-avg]");
@@ -630,10 +635,14 @@
 			.then(function (res) {
 				if (!res.ok) throw new Error("download-failed");
 				var ctype = String(res.headers.get("content-type") || "").toLowerCase();
-				var fallbackName =
-					url.indexOf("best-students") !== -1
-						? "mocu-best-students.pdf"
-						: "mocu-graduands.pdf";
+				var fallbackName = "mocu-graduands.pdf";
+				if (url.indexOf("best-students/overall") !== -1) {
+					fallbackName = "mocu-best-students-overall.pdf";
+				} else if (url.indexOf("best-students/kizumbi") !== -1) {
+					fallbackName = "mocu-best-students-kizumbi.pdf";
+				} else if (url.indexOf("best-students") !== -1) {
+					fallbackName = "mocu-best-students.pdf";
+				}
 				var filename = filenameFromDisposition(
 					res.headers.get("content-disposition"),
 					fallbackName

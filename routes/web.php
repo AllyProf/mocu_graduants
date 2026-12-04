@@ -32,8 +32,12 @@ Route::get('/menu', MenuController::class)->name('menu');
 /* Ceremony lists + PDF export */
 Route::get('/graduands', GraduandController::class)->name('graduands');
 Route::get('/graduands/pdf', [ListPdfController::class, 'graduands'])->name('graduands.pdf');
-Route::get('/best-students', BestStudentController::class)->name('best-students');
+Route::get('/best-students', [BestStudentController::class, 'index'])->name('best-students');
+Route::get('/best-students/overall', [BestStudentController::class, 'overall'])->name('best-students.overall');
+Route::get('/best-students/kizumbi', [BestStudentController::class, 'kizumbi'])->name('best-students.kizumbi');
 Route::get('/best-students/pdf', [ListPdfController::class, 'bestStudents'])->name('best-students.pdf');
+Route::get('/best-students/overall/pdf', [ListPdfController::class, 'bestStudentsOverall'])->name('best-students.overall.pdf');
+Route::get('/best-students/kizumbi/pdf', [ListPdfController::class, 'bestStudentsKizumbi'])->name('best-students.kizumbi.pdf');
 
 /* Supporting ceremony pages */
 Route::get('/timetable', TimetableController::class)->name('timetable');

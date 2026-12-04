@@ -21,25 +21,38 @@
 	</div>
 </section>
 
-<section class="sg-section sg-list-page">
+<section class="sg-section sg-list-page sg-best-page">
 	<div
 		class="container"
 		data-filter-root
-		data-per-page="10"
+		data-per-page="8"
 		data-total-all="{{ $total }}"
 		data-voice-root
 		data-programmes-by-level='@json($programmesByLevel ?? [])'
 	>
+		<div class="sg-best-campus-tabs" role="navigation" aria-label="Best students pages">
+			<a href="{{ route('best-students.overall') }}" class="sg-best-campus-tab">
+				<i class="fa fa-trophy" aria-hidden="true"></i>
+				<span data-i18n="overallBestShort">Overall Best</span>
+			</a>
+			<a href="{{ route('best-students.kizumbi') }}" class="sg-best-campus-tab">
+				<i class="fa fa-star" aria-hidden="true"></i>
+				<span data-i18n="kizumbiBest">Kizumbi Best</span>
+			</a>
+		</div>
+
 		@if($students->isEmpty())
 			<div class="sg-empty">
 				<p data-i18n="noBestYet">Best students will appear here soon.</p>
 			</div>
 		@else
-			<div class="sg-list-summary">
+			<div class="sg-list-summary sg-best-overall-summary">
 				<span class="sg-list-summary-icon"><i class="fa fa-star"></i></span>
 				<div class="sg-list-summary-main">
-					<strong data-i18n="topPerformers">Top performers</strong>
-					<span><span data-i18n="showing">Showing</span> <b data-filter-count>{{ $total }}</b> · <span data-i18n="bestAll">Best Students All</span> <b data-filter-total>{{ $total }}</b></span>
+					<strong>
+						<span data-i18n="topPerformers">Top performers</span>
+						<span class="sg-best-summary-count">· <span data-i18n="showing">Showing</span> <b data-filter-count>{{ min(8, $total) }}</b> <span data-i18n="of">of</span> <b data-filter-total>{{ $total }}</b></span>
+					</strong>
 				</div>
 			</div>
 

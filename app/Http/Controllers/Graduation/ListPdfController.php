@@ -35,4 +35,20 @@ class ListPdfController extends Controller
     {
         return $this->pdfCache->download(ListPdfCacheService::TYPE_BEST_STUDENTS, $request, $data);
     }
+
+    /**
+     * Export overall best students as PDF (cached).
+     */
+    public function bestStudentsOverall(Request $request, GraduationData $data): BinaryFileResponse
+    {
+        return $this->pdfCache->download(ListPdfCacheService::TYPE_BEST_OVERALL, $request, $data);
+    }
+
+    /**
+     * Export Kizumbi best students as PDF (cached).
+     */
+    public function bestStudentsKizumbi(Request $request, GraduationData $data): BinaryFileResponse
+    {
+        return $this->pdfCache->download(ListPdfCacheService::TYPE_BEST_KIZUMBI, $request, $data);
+    }
 }

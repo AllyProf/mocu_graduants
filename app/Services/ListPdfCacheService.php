@@ -23,6 +23,10 @@ class ListPdfCacheService
 
     public const TYPE_BEST_STUDENTS = 'best-students';
 
+    public const TYPE_BEST_OVERALL = 'best-students-overall';
+
+    public const TYPE_BEST_KIZUMBI = 'best-students-kizumbi';
+
     /** Rows per DomPDF pass — keeps peak memory low on shared hosts. */
     protected const PDF_CHUNK_SIZE = 150;
 
@@ -60,7 +64,12 @@ class ListPdfCacheService
         $built = [];
 
         // Best students first (small) so a memory failure on graduands still leaves one cache.
-        foreach ([self::TYPE_BEST_STUDENTS, self::TYPE_GRADUANDS] as $type) {
+        foreach ([
+            self::TYPE_BEST_STUDENTS,
+            self::TYPE_BEST_OVERALL,
+            self::TYPE_BEST_KIZUMBI,
+            self::TYPE_GRADUANDS,
+        ] as $type) {
             $filters = $this->normalizeFilters(new Request());
             $rows = $this->rowsFor($type, $data, $filters);
             $meta = $this->metaFor($type);
@@ -132,9 +141,13 @@ class ListPdfCacheService
      */
     protected function stableFullPath(string $type): string
     {
-        $name = $type === self::TYPE_BEST_STUDENTS
-            ? 'mocu-best-students.pdf'
-            : 'mocu-graduands.pdf';
+        $names = [
+            self::TYPE_BEST_STUDENTS => 'mocu-best-students.pdf',
+            self::TYPE_BEST_OVERALL => 'mocu-best-students-overall.pdf',
+            self::TYPE_BEST_KIZUMBI => 'mocu-best-students-kizumbi.pdf',
+            self::TYPE_GRADUANDS => 'mocu-graduands.pdf',
+        ];
+        $name = $names[$type] ?? 'mocu-report.pdf';
 
         return $this->cacheRoot().DIRECTORY_SEPARATOR.'full'.DIRECTORY_SEPARATOR.$name;
     }
@@ -160,9 +173,20 @@ class ListPdfCacheService
      */
     protected function rowsFor(string $type, GraduationData $data, array $filters): Collection
     {
-        $source = $type === self::TYPE_BEST_STUDENTS
-            ? $data->bestStudents()
-            : $data->graduands();
+        if ($type === self::TYPE_GRADUANDS) {
+            $source = $data->graduands();
+        } elseif ($type === self::TYPE_BEST_OVERALL) {
+            $source = $data->bestStudents()
+                ->filter(fn ($row) => ($row->best_award ?? '') === 'overall')
+                ->values()
+                ->take(8);
+        } elseif ($type === self::TYPE_BEST_KIZUMBI) {
+            $source = $data->bestStudents()
+                ->reject(fn ($row) => ($row->best_award ?? '') === 'overall')
+                ->values();
+        } else {
+            $source = $data->bestStudents();
+        }
 
         return $this->filterPeople($source, $filters);
     }
@@ -172,25 +196,40 @@ class ListPdfCacheService
      */
     protected function metaFor(string $type): array
     {
-        if ($type === self::TYPE_BEST_STUDENTS) {
-            return [
+        return match ($type) {
+            self::TYPE_BEST_STUDENTS => [
                 'title' => 'Best Students Report',
                 'eventTitle' => 'Graduation Ceremony · 11 December 2026',
                 'sectionTitle' => 'Best Students List',
                 'filename' => 'mocu-best-students.pdf',
                 'showYear' => false,
                 'showAward' => true,
-            ];
-        }
-
-        return [
-            'title' => 'Graduands Ceremony Report',
-            'eventTitle' => 'Graduation Ceremony · 11 December 2026',
-            'sectionTitle' => 'Graduands List',
-            'filename' => 'mocu-graduands.pdf',
-            'showYear' => false,
-            'showAward' => true,
-        ];
+            ],
+            self::TYPE_BEST_OVERALL => [
+                'title' => 'Overall Best Students Report',
+                'eventTitle' => 'Graduation Ceremony · 11 December 2026',
+                'sectionTitle' => 'Overall Best Students',
+                'filename' => 'mocu-best-students-overall.pdf',
+                'showYear' => false,
+                'showAward' => true,
+            ],
+            self::TYPE_BEST_KIZUMBI => [
+                'title' => 'Kizumbi Best Students Report',
+                'eventTitle' => 'Graduation Ceremony · 11 December 2026',
+                'sectionTitle' => 'Kizumbi Best Students',
+                'filename' => 'mocu-best-students-kizumbi.pdf',
+                'showYear' => false,
+                'showAward' => true,
+            ],
+            default => [
+                'title' => 'Graduands Ceremony Report',
+                'eventTitle' => 'Graduation Ceremony · 11 December 2026',
+                'sectionTitle' => 'Graduands List',
+                'filename' => 'mocu-graduands.pdf',
+                'showYear' => false,
+                'showAward' => true,
+            ],
+        };
     }
 
     /**

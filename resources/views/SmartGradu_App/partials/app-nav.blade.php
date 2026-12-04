@@ -6,7 +6,7 @@
 	<nav class="sg-app-nav-links" aria-label="Main">
 		<a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'is-active' : '' }}" data-i18n="home">Home</a>
 		<a href="{{ route('graduands') }}" class="{{ request()->routeIs('graduands') ? 'is-active' : '' }}" data-i18n="graduands">Graduands</a>
-		<a href="{{ route('best-students') }}" class="{{ request()->routeIs('best-students') ? 'is-active' : '' }}" data-i18n="bestStudents">Best Students</a>
+		<a href="{{ route('best-students') }}" class="{{ request()->routeIs('best-students*') ? 'is-active' : '' }}" data-i18n="bestStudents">Best Students</a>
 		<a href="{{ route('timetable') }}" class="{{ request()->routeIs('timetable') ? 'is-active' : '' }}" data-i18n="timetable">Timetable</a>
 		<a href="{{ route('venues') }}" class="{{ request()->routeIs('venues') ? 'is-active' : '' }}" data-i18n="venuesShort">Venues</a>
 		<a href="{{ route('leaders') }}" class="{{ request()->routeIs('leaders') ? 'is-active' : '' }}" data-i18n="leaders">Leadership</a>

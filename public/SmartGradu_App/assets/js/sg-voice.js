@@ -59,8 +59,8 @@
 		}
 
 		function ttsUrl(g, text, s, bust) {
-			// Relative to the current page so subdirectory installs and LAN IPs work
-			// (origin + "/voice/tts" breaks under /Smart_GraduApp/public/…).
+			// Prefer absolute route from Blade so nested pages
+			// (/best-students/overall, /best-students/kizumbi) still hit /voice/tts.
 			var qs =
 				"q=" +
 				encodeURIComponent(text) +
@@ -71,10 +71,17 @@
 				"&s=" +
 				encodeURIComponent(speedKey(s));
 			if (bust) qs += "&r=" + encodeURIComponent(String(bust));
+
+			var base = typeof window.sgVoiceTtsUrl === "string" ? window.sgVoiceTtsUrl.trim() : "";
+			if (base) {
+				return base + (base.indexOf("?") >= 0 ? "&" : "?") + qs;
+			}
+
 			try {
-				return new URL("voice/tts?" + qs, window.location.href).href;
+				// Fall back to site-root relative URL (not page-relative).
+				return new URL("/voice/tts?" + qs, window.location.origin).href;
 			} catch (e) {
-				return "voice/tts?" + qs;
+				return "/voice/tts?" + qs;
 			}
 		}
 

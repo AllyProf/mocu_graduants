@@ -69,7 +69,7 @@
 	<link rel="stylesheet" href="{{ asset('SmartGradu_App/assets/css/fonts.css') }}">
 	<link rel="stylesheet" href="{{ asset('SmartGradu_App/assets/css/menu.css?v=20') }}">
 	<link rel="stylesheet" href="{{ asset('SmartGradu_App/assets/css/style.css?v=20') }}">
-	<link rel="stylesheet" href="{{ asset('SmartGradu_App/assets/css/mocu-brand.css?v=239') }}">
+	<link rel="stylesheet" href="{{ asset('SmartGradu_App/assets/css/mocu-brand.css?v=253') }}">
 	<link rel="stylesheet" href="{{ asset('SmartGradu_App/assets/css/responsive.css') }}">
 	<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet">
 	@stack('styles')
@@ -91,6 +91,9 @@
 	@include('SmartGradu_App.partials.sheet')
 	@include('SmartGradu_App.partials.lang-sheet')
 
+	<script>
+		window.sgVoiceTtsUrl = @json(url('/voice/tts'));
+	</script>
 	<script src="{{ asset('SmartGradu_App/assets/js/jquery-1.12.4.min.js') }}"></script>
 	<script src="{{ asset('SmartGradu_App/assets/bootstrap/js/bootstrap.min.js') }}"></script>
 	<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
@@ -99,10 +102,10 @@
 	<script src="{{ asset('SmartGradu_App/assets/js/scrolltopcontrol.js') }}"></script>
 	<script src="{{ asset('SmartGradu_App/assets/js/scripts.js?v=7') }}"></script>
 	<script src="{{ asset('SmartGradu_App/assets/js/countdown.js?v=3') }}"></script>
-	<script src="{{ asset('SmartGradu_App/assets/js/sg-filters.js?v=50') }}"></script>
-	<script src="{{ asset('SmartGradu_App/assets/js/sg-voice.js?v=17') }}"></script>
+	<script src="{{ asset('SmartGradu_App/assets/js/sg-filters.js?v=52') }}"></script>
+	<script src="{{ asset('SmartGradu_App/assets/js/sg-voice.js?v=18') }}"></script>
 	<script src="{{ asset('SmartGradu_App/assets/js/sg-sheet.js?v=5') }}"></script>
-	<script src="{{ asset('SmartGradu_App/assets/js/sg-lang.js?v=46') }}"></script>
+	<script src="{{ asset('SmartGradu_App/assets/js/sg-lang.js?v=49') }}"></script>
 	<script src="{{ asset('SmartGradu_App/assets/js/sg-pull-refresh.js?v=1') }}"></script>
 	@stack('scripts')
 </body>

@@ -35,7 +35,7 @@
 					<ul class="site-menu main-menu js-clone-nav mr-auto d-none d-lg-block">
 						<li><a href="{{ route('home') }}" class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}">Home</a></li>
 						<li><a href="{{ route('graduands') }}" class="nav-link {{ request()->routeIs('graduands') ? 'active' : '' }}">Graduands</a></li>
-						<li><a href="{{ route('best-students') }}" class="nav-link {{ request()->routeIs('best-students') ? 'active' : '' }}">Best Students</a></li>
+						<li><a href="{{ route('best-students') }}" class="nav-link {{ request()->routeIs('best-students*') ? 'active' : '' }}">Best Students</a></li>
 						<li><a href="{{ route('timetable') }}" class="nav-link {{ request()->routeIs('timetable') ? 'active' : '' }}">Timetable</a></li>
 						<li><a href="{{ route('venues') }}" class="nav-link {{ request()->routeIs('venues') ? 'active' : '' }}">Venue Guide</a></li>
 						<li><a href="{{ route('live') }}" class="nav-link {{ request()->routeIs('live') ? 'active' : '' }}">Live Ceremony</a></li>
