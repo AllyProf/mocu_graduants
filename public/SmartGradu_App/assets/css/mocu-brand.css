@@ -3969,48 +3969,117 @@ body.sg-body,
 	outline: none;
 }
 
-.sg-best-campus-tabs {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	gap: 8px;
-	margin: 0 0 14px;
+.sg-best-campus-nav {
+	margin: 0 0 16px;
 }
 
-.sg-best-campus-tab {
+.sg-best-campus-title {
+	margin: 0 0 10px;
+	font-size: 0.98rem;
+	font-weight: 800;
+	color: #0b1220;
+	line-height: 1.25;
+}
+
+.sg-best-campus-banners {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 10px;
+}
+
+.sg-best-campus-banner {
+	position: relative;
+	display: block;
+	height: 78px;
+	overflow: hidden;
+	border-radius: 14px;
+	background: #0356b8;
+	text-decoration: none;
+	box-shadow: 0 6px 16px rgba(11, 18, 32, 0.12);
+	transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sg-best-campus-banner-img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center 28%;
+	display: block;
+}
+
+.sg-best-campus-banner-shade {
+	position: absolute;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.62);
+	pointer-events: none;
+}
+
+.sg-best-campus-banner-body {
+	position: relative;
+	z-index: 1;
+	height: 100%;
+	padding: 8px 10px;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	gap: 1px;
+	text-align: center;
+}
+
+.sg-best-campus-banner-kicker {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	gap: 8px;
-	min-height: 44px;
-	padding: 8px 10px;
-	border: 1.5px solid #d4d300;
-	border-radius: 12px;
-	background: #f5f42a;
+	width: 22px;
+	height: 22px;
+	margin-bottom: 2px;
+	border-radius: 50%;
+	background: rgba(237, 236, 3, 0.95);
 	color: #0b1220;
-	font-size: 0.82rem;
+	font-size: 0.72rem;
+}
+
+.sg-best-campus-banner-body strong {
+	display: block;
+	color: #ffffff;
+	font-size: 0.88rem;
 	font-weight: 800;
 	line-height: 1.2;
-	text-align: center;
+}
+
+.sg-best-campus-banner-body small,
+.sg-best-campus-banner-cta {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	color: var(--sg-yellow);
+	font-size: 0.72rem;
+	font-weight: 700;
+	line-height: 1.2;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.sg-best-campus-banner-cta > .fa {
 	text-decoration: none;
-	box-shadow: 0 3px 10px rgba(237, 236, 3, 0.5);
-}
-
-.sg-best-campus-tab > .fa {
-	font-size: 0.95rem;
+	font-size: 0.85rem;
 	line-height: 1;
-	flex: 0 0 auto;
-	color: #0b1220;
 }
 
-.sg-best-campus-tab.is-active,
-.sg-best-campus-tab:hover,
-.sg-best-campus-tab:focus {
-	border-color: #d4d300;
-	background: #f5f42a;
-	color: #0b1220;
+.sg-best-campus-banner:hover,
+.sg-best-campus-banner:focus {
 	outline: none;
 	text-decoration: none;
-	box-shadow: 0 3px 10px rgba(237, 236, 3, 0.5);
+	transform: translateY(-1px);
+	box-shadow: 0 8px 20px rgba(11, 18, 32, 0.18);
+}
+
+.sg-best-campus-banner:hover .sg-best-campus-banner-body small,
+.sg-best-campus-banner:focus .sg-best-campus-banner-body small {
+	text-decoration: underline;
 }
 
 .sg-best-campus-panel[hidden] {

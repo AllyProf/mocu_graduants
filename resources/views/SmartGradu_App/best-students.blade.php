@@ -30,15 +30,44 @@
 		data-voice-root
 		data-programmes-by-level='@json($programmesByLevel ?? [])'
 	>
-		<div class="sg-best-campus-tabs" role="navigation" aria-label="Best students pages">
-			<a href="{{ route('best-students.overall') }}" class="sg-best-campus-tab">
-				<i class="fa fa-trophy" aria-hidden="true"></i>
-				<span data-i18n="overallBestShort">Overall Best</span>
-			</a>
-			<a href="{{ route('best-students.kizumbi') }}" class="sg-best-campus-tab">
-				<i class="fa fa-star" aria-hidden="true"></i>
-				<span data-i18n="kizumbiBest">Kizumbi Best</span>
-			</a>
+		<div class="sg-best-campus-nav" role="navigation" aria-label="Best students pages">
+			<h2 class="sg-best-campus-title" data-i18n="openSpecialList">Open a special list</h2>
+			<div class="sg-best-campus-banners">
+				<a href="{{ route('best-students.overall') }}" class="sg-best-campus-banner">
+					<img
+						class="sg-best-campus-banner-img"
+						src="{{ asset('SmartGradu_App/assets/img/mocu_image2.jpeg') }}"
+						alt=""
+						loading="lazy"
+					>
+					<span class="sg-best-campus-banner-shade" aria-hidden="true"></span>
+					<span class="sg-best-campus-banner-body">
+						<span class="sg-best-campus-banner-kicker"><i class="fa fa-trophy" aria-hidden="true"></i></span>
+						<strong data-i18n="overallBestShort">Overall Best</strong>
+						<small class="sg-best-campus-banner-cta">
+							<span data-i18n="viewList">View list</span>
+							<i class="fa fa-angle-right" aria-hidden="true"></i>
+						</small>
+					</span>
+				</a>
+				<a href="{{ route('best-students.kizumbi') }}" class="sg-best-campus-banner">
+					<img
+						class="sg-best-campus-banner-img"
+						src="{{ asset('SmartGradu_App/assets/img/graduation_image.jpeg') }}"
+						alt=""
+						loading="lazy"
+					>
+					<span class="sg-best-campus-banner-shade" aria-hidden="true"></span>
+					<span class="sg-best-campus-banner-body">
+						<span class="sg-best-campus-banner-kicker"><i class="fa fa-star" aria-hidden="true"></i></span>
+						<strong data-i18n="kizumbiBest">Kizumbi Best</strong>
+						<small class="sg-best-campus-banner-cta">
+							<span data-i18n="viewList">View list</span>
+							<i class="fa fa-angle-right" aria-hidden="true"></i>
+						</small>
+					</span>
+				</a>
+			</div>
 		</div>
 
 		@if($students->isEmpty())
