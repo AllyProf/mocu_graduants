@@ -46,13 +46,11 @@
 				<p data-i18n="noBestYet">Best students will appear here soon.</p>
 			</div>
 		@else
-			<div class="sg-list-summary sg-best-overall-summary">
+			<div class="sg-list-summary">
 				<span class="sg-list-summary-icon"><i class="fa fa-star"></i></span>
 				<div class="sg-list-summary-main">
-					<strong>
-						<span data-i18n="topPerformers">Top performers</span>
-						<span class="sg-best-summary-count">· <span data-i18n="showing">Showing</span> <b data-filter-count>{{ min(8, $total) }}</b> <span data-i18n="of">of</span> <b data-filter-total>{{ $total }}</b></span>
-					</strong>
+					<strong data-i18n="topPerformers">Top Performers</strong>
+					<span><span data-i18n="showing">Showing</span> <b data-filter-count>{{ min(8, $total) }}</b> <span data-i18n="of">of</span> <b data-filter-total>{{ $total }}</b></span>
 				</div>
 			</div>
 

@@ -4151,26 +4151,6 @@ body.sg-body,
 	scroll-snap-align: start;
 }
 
-.sg-best-overall-summary .sg-list-summary-main strong {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: baseline;
-	gap: 0 6px;
-	line-height: 1.25;
-}
-
-.sg-best-overall-summary .sg-best-summary-count {
-	font-size: 0.8rem;
-	font-weight: 600;
-	color: #5b6575;
-	white-space: nowrap;
-}
-
-.sg-best-overall-summary .sg-best-summary-count b {
-	font-weight: 800;
-	color: #0b1220;
-}
-
 .sg-best-card {
 	position: relative;
 	display: flex;

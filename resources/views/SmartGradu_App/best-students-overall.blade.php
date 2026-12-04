@@ -33,13 +33,11 @@
 				<p data-i18n="noBestYet">Best students will appear here soon.</p>
 			</div>
 		@else
-			<div class="sg-list-summary sg-best-overall-summary">
+			<div class="sg-list-summary">
 				<span class="sg-list-summary-icon"><i class="fa fa-trophy"></i></span>
 				<div class="sg-list-summary-main">
-					<strong>
-						<span data-i18n="overallBestShort">Overall Best</span>
-						<span class="sg-best-summary-count">· <span data-i18n="showing">Showing</span> <b>{{ $total }}</b></span>
-					</strong>
+					<strong data-i18n="overallList">Overall Winners</strong>
+					<span><span data-i18n="showing">Showing</span> <b>{{ $total }}</b> <span data-i18n="of">of</span> <b>{{ $total }}</b></span>
 				</div>
 			</div>
 
@@ -61,6 +59,8 @@
 						<div class="sg-best-thumb {{ $isFemale ? 'is-female' : 'is-male' }}">
 							@if(!empty($student->image))
 								<img src="{{ asset($student->image) }}" alt="" loading="lazy">
+							@elseif($isFemale)
+								<img class="sg-best-fa-svg" src="{{ asset('SmartGradu_App/assets/img/fa-user-graduate.svg') }}" alt="" loading="lazy">
 							@else
 								<i class="fa fa-graduation-cap" aria-hidden="true"></i>
 							@endif
