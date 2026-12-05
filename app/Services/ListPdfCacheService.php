@@ -176,30 +176,9 @@ class ListPdfCacheService
         if ($type === self::TYPE_GRADUANDS) {
             $source = $data->graduands();
         } elseif ($type === self::TYPE_BEST_OVERALL) {
-            $levelRank = [
-                'PhD' => 0,
-                'Masters' => 1,
-                'Postgraduate Diploma' => 2,
-                'Bachelor Degree' => 3,
-                'Diploma' => 4,
-                'Certificate' => 5,
-            ];
-            $source = $data->bestStudents()
-                ->filter(fn ($row) => ($row->best_award ?? '') === 'overall')
-                ->sort(function ($a, $b) use ($levelRank) {
-                    $aRank = $levelRank[$a->study_level ?? ''] ?? 99;
-                    $bRank = $levelRank[$b->study_level ?? ''] ?? 99;
-                    if ($aRank !== $bRank) {
-                        return $aRank <=> $bRank;
-                    }
-
-                    return ((float) ($b->gpa ?? 0)) <=> ((float) ($a->gpa ?? 0));
-                })
-                ->values();
+            $source = $data->overallBestStudents();
         } elseif ($type === self::TYPE_BEST_KIZUMBI) {
-            $source = $data->bestStudents()
-                ->filter(fn ($row) => ($row->best_award ?? '') === 'kizumbi')
-                ->values();
+            $source = $data->kizumbiBestStudents();
         } else {
             $source = $data->bestStudents();
         }

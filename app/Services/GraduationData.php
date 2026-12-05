@@ -184,6 +184,7 @@ class GraduationData
 
     /**
      * Numeric rank for study level sorting (unknown levels go last).
+     * Also used for Vice Chancellor overall prize order (PhD → Certificate).
      */
     public function studyLevelRank(?string $level): int
     {
@@ -318,7 +319,14 @@ class GraduationData
     }
 
     /**
-     * Best students from best-students.json (overall award first, then GPA).
+     * Best students from storage/app/graduation/best-students.json.
+     *
+     * Each row uses sample fields only. `best_award` is one of:
+     * - overall  — Vice Chancellor overall prize (Moshi)
+     * - kizumbi  — KICoB campus prize awards
+     * - programme — faculty/director/dean programme or year bests
+     *
+     * Sort: overall first (by study level, then GPA), then remaining by GPA.
      */
     public function bestStudents(): Collection
     {
@@ -345,18 +353,10 @@ class GraduationData
                 }
 
                 if ($aOverall === 0) {
-                    $levelRank = [
-                        'PhD' => 0,
-                        'Masters' => 1,
-                        'Postgraduate Diploma' => 2,
-                        'Bachelor Degree' => 3,
-                        'Diploma' => 4,
-                        'Certificate' => 5,
-                    ];
-                    $aRank = $levelRank[$a->study_level ?? ''] ?? 99;
-                    $bRank = $levelRank[$b->study_level ?? ''] ?? 99;
-                    if ($aRank !== $bRank) {
-                        return $aRank <=> $bRank;
+                    $rankCmp = $this->studyLevelRank($a->study_level ?? null)
+                        <=> $this->studyLevelRank($b->study_level ?? null);
+                    if ($rankCmp !== 0) {
+                        return $rankCmp;
                     }
                 }
 
@@ -365,6 +365,35 @@ class GraduationData
             ->values();
 
         return $this->bestStudentsCache;
+    }
+
+    /**
+     * Vice Chancellor overall prize winners, ordered PhD → Certificate.
+     */
+    public function overallBestStudents(): Collection
+    {
+        return $this->bestStudents()
+            ->filter(fn ($row) => ($row->best_award ?? '') === 'overall')
+            ->sort(function ($a, $b) {
+                $rankCmp = $this->studyLevelRank($a->study_level ?? null)
+                    <=> $this->studyLevelRank($b->study_level ?? null);
+                if ($rankCmp !== 0) {
+                    return $rankCmp;
+                }
+
+                return ((float) ($b->gpa ?? 0)) <=> ((float) ($a->gpa ?? 0));
+            })
+            ->values();
+    }
+
+    /**
+     * KICoB (Kizumbi) prize winners only.
+     */
+    public function kizumbiBestStudents(): Collection
+    {
+        return $this->bestStudents()
+            ->filter(fn ($row) => ($row->best_award ?? '') === 'kizumbi')
+            ->values();
     }
 
     /**

@@ -90,19 +90,6 @@
 								<strong class="sg-people-name" data-voice-name>{{ $graduand->full_name }}</strong>
 								<span class="sg-people-gender">{{ $graduand->gender }}</span>
 							</div>
-							@php
-								$progShort = trim((string) ($graduand->programme_short ?? ''));
-								$progLevel = trim((string) ($graduand->study_level ?? ''));
-								$progName = trim((string) ($graduand->programme ?? ''));
-								$progMeta = $progShort;
-								if ($progShort !== '' && strcasecmp($progShort, $progLevel) === 0 && $progName !== '') {
-									$progMeta = $progShort . ' · ' . $progName;
-								} elseif ($progShort !== '' && $progLevel !== '') {
-									$progMeta = $progShort . ' · ' . $progLevel;
-								} elseif ($progLevel !== '') {
-									$progMeta = $progLevel;
-								}
-							@endphp
 							<span class="sg-people-reg-row">
 								@if(!empty($graduand->registration_number))
 									<span class="sg-people-reg">{{ $graduand->registration_number }}</span>
@@ -113,7 +100,7 @@
 									<span class="sg-people-award">Best student</span>
 								@endif
 							</span>
-							<span class="sg-people-meta">{{ $progMeta }}</span>
+							@include('SmartGradu_App.partials.people-programme-meta', ['row' => $graduand])
 						</div>
 					</article>
 				@endforeach

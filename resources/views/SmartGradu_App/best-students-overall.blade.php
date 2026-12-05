@@ -68,20 +68,10 @@
 						</div>
 						<div class="sg-best-copy">
 							<strong class="sg-best-name" data-voice-name>{{ $student->full_name }}</strong>
-							@php
-								$progShort = trim((string) ($student->programme_short ?? ''));
-								$progLevel = trim((string) ($student->study_level ?? ''));
-								$progName = trim((string) ($student->programme ?? ''));
-								if ($progShort !== '' && strcasecmp($progShort, $progLevel) === 0 && $progName !== '') {
-									$progMeta = $progShort . ' · ' . $progName;
-								} else {
-									$progMeta = $progShort;
-									if ($progLevel !== '') {
-										$progMeta .= ($progMeta !== '' ? ' · ' : '') . $progLevel;
-									}
-								}
-							@endphp
-							<span class="sg-best-meta">{{ $progMeta }}</span>
+							@include('SmartGradu_App.partials.people-programme-meta', [
+								'row' => $student,
+								'metaClass' => 'sg-best-meta',
+							])
 						</div>
 					</article>
 				@endforeach

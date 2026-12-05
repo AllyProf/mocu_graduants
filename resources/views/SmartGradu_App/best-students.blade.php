@@ -172,23 +172,10 @@
 									<span class="sg-people-award" data-i18n="bestStudentBadge">Best student</span>
 								@endif
 							</span>
-							@php
-								$progShort = trim((string) ($student->programme_short ?? ''));
-								$progLevel = trim((string) ($student->study_level ?? ''));
-								$progName = trim((string) ($student->programme ?? ''));
-								if ($progShort !== '' && strcasecmp($progShort, $progLevel) === 0 && $progName !== '') {
-									$progMeta = $progShort . ' · ' . $progName;
-								} else {
-									$progMeta = $progShort;
-									if ($progLevel !== '') {
-										$progMeta .= ($progMeta !== '' ? ' · ' : '') . $progLevel;
-									}
-								}
-								if ($year !== '') {
-									$progMeta .= ($progMeta !== '' ? ' · ' : '') . $year;
-								}
-							@endphp
-							<span class="sg-people-meta">{{ $progMeta }}</span>
+							@include('SmartGradu_App.partials.people-programme-meta', [
+								'row' => $student,
+								'showYear' => true,
+							])
 						</div>
 					</article>
 				@endforeach

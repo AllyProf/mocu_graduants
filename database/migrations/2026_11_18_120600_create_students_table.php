@@ -33,7 +33,7 @@ return new class extends Migration
 
             $table->decimal('gpa', 4, 2)->nullable();
             $table->boolean('is_best_student')->default(false);
-            $table->string('best_award', 40)->nullable(); // overall | programme
+            $table->string('best_award', 40)->nullable(); // overall | programme | kizumbi
             $table->string('award', 120)->nullable();
             $table->boolean('is_active')->default(true);
             $table->timestamps();
