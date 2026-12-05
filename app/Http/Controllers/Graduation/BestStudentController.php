@@ -58,7 +58,7 @@ class BestStudentController extends Controller
     public function kizumbi(GraduationData $data)
     {
         $students = $data->bestStudents()
-            ->reject(fn ($row) => ($row->best_award ?? '') === 'overall')
+            ->filter(fn ($row) => ($row->best_award ?? '') === 'kizumbi')
             ->values();
 
         return view('SmartGradu_App.best-students-kizumbi', [

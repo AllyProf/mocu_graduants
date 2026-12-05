@@ -90,13 +90,30 @@
 								<strong class="sg-people-name" data-voice-name>{{ $graduand->full_name }}</strong>
 								<span class="sg-people-gender">{{ $graduand->gender }}</span>
 							</div>
-							@if(!empty($graduand->registration_number))
-								<span class="sg-people-reg">{{ $graduand->registration_number }}</span>
-							@endif
-							<span class="sg-people-meta">{{ $graduand->programme_short }} · {{ $graduand->study_level }}</span>
-							@if(!empty($graduand->is_best_student))
-								<span class="sg-people-award">Best student</span>
-							@endif
+							@php
+								$progShort = trim((string) ($graduand->programme_short ?? ''));
+								$progLevel = trim((string) ($graduand->study_level ?? ''));
+								$progName = trim((string) ($graduand->programme ?? ''));
+								$progMeta = $progShort;
+								if ($progShort !== '' && strcasecmp($progShort, $progLevel) === 0 && $progName !== '') {
+									$progMeta = $progShort . ' · ' . $progName;
+								} elseif ($progShort !== '' && $progLevel !== '') {
+									$progMeta = $progShort . ' · ' . $progLevel;
+								} elseif ($progLevel !== '') {
+									$progMeta = $progLevel;
+								}
+							@endphp
+							<span class="sg-people-reg-row">
+								@if(!empty($graduand->registration_number))
+									<span class="sg-people-reg">{{ $graduand->registration_number }}</span>
+								@else
+									<span class="sg-people-reg is-empty" aria-hidden="true"></span>
+								@endif
+								@if(!empty($graduand->is_best_student))
+									<span class="sg-people-award">Best student</span>
+								@endif
+							</span>
+							<span class="sg-people-meta">{{ $progMeta }}</span>
 						</div>
 					</article>
 				@endforeach

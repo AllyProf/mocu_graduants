@@ -102,9 +102,25 @@
 								@else
 									<span class="sg-people-reg is-empty" aria-hidden="true"></span>
 								@endif
-								<span class="sg-people-award" data-i18n="bestStudentBadge">Best student</span>
+								<span class="sg-people-award">KICoB</span>
 							</span>
-							<span class="sg-people-meta">{{ $student->programme_short }} · {{ $student->study_level }}@if($year !== '') · {{ $year }}@endif</span>
+							@php
+								$progShort = trim((string) ($student->programme_short ?? ''));
+								$progLevel = trim((string) ($student->study_level ?? ''));
+								$progName = trim((string) ($student->programme ?? ''));
+								if ($progShort !== '' && strcasecmp($progShort, $progLevel) === 0 && $progName !== '') {
+									$progMeta = $progShort . ' · ' . $progName;
+								} else {
+									$progMeta = $progShort;
+									if ($progLevel !== '') {
+										$progMeta .= ($progMeta !== '' ? ' · ' : '') . $progLevel;
+									}
+								}
+								if ($year !== '') {
+									$progMeta .= ($progMeta !== '' ? ' · ' : '') . $year;
+								}
+							@endphp
+							<span class="sg-people-meta">{{ $progMeta }}</span>
 						</div>
 					</article>
 				@endforeach

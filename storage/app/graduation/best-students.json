@@ -1232,7 +1232,7 @@
         "programme_short": "BCMA",
         "gpa": 4.4,
         "is_best_student": true,
-        "best_award": "programme",
+        "best_award": "kizumbi",
         "registration_number": "MoCU/BCMA-K/020/23"
     },
     {
@@ -1244,7 +1244,7 @@
         "programme_short": "BCMA",
         "gpa": 4.3,
         "is_best_student": true,
-        "best_award": "programme",
+        "best_award": "kizumbi",
         "registration_number": ""
     },
     {
@@ -1256,7 +1256,7 @@
         "programme_short": "BCMA",
         "gpa": 4.4,
         "is_best_student": true,
-        "best_award": "programme",
+        "best_award": "kizumbi",
         "registration_number": ""
     },
     {
@@ -1268,7 +1268,7 @@
         "programme_short": "DMFM",
         "gpa": 3.9,
         "is_best_student": true,
-        "best_award": "programme",
+        "best_award": "kizumbi",
         "registration_number": ""
     },
     {
@@ -1280,7 +1280,7 @@
         "programme_short": "DCMA",
         "gpa": 4,
         "is_best_student": true,
-        "best_award": "programme",
+        "best_award": "kizumbi",
         "registration_number": ""
     },
     {
@@ -1292,7 +1292,7 @@
         "programme_short": "CMA",
         "gpa": 3.9,
         "is_best_student": true,
-        "best_award": "programme",
+        "best_award": "kizumbi",
         "registration_number": "MoCU/CMA-K/2871/25"
     },
     {
@@ -1304,7 +1304,7 @@
         "programme_short": "CMF",
         "gpa": 3.8,
         "is_best_student": true,
-        "best_award": "programme",
+        "best_award": "kizumbi",
         "registration_number": "MoCU/CMF-K/2395/25"
     },
     {
@@ -1316,7 +1316,7 @@
         "programme_short": "CED",
         "gpa": 4,
         "is_best_student": true,
-        "best_award": "programme",
+        "best_award": "kizumbi",
         "registration_number": "MoCU/CED-K/1282/25"
     }
 ]

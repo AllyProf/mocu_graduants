@@ -256,6 +256,9 @@
 						if (!empty($row->is_best_student) && ($row->best_award ?? '') === 'overall') {
 							$note = 'Overall best';
 							$badgeClass = 'badge badge-green';
+						} elseif (!empty($row->is_best_student) && ($row->best_award ?? '') === 'kizumbi') {
+							$note = 'KICoB best';
+							$badgeClass = 'badge badge-green';
 						} elseif (!empty($row->is_best_student)) {
 							$note = 'Best student';
 						}

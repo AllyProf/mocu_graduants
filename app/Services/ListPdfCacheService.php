@@ -198,7 +198,7 @@ class ListPdfCacheService
                 ->values();
         } elseif ($type === self::TYPE_BEST_KIZUMBI) {
             $source = $data->bestStudents()
-                ->reject(fn ($row) => ($row->best_award ?? '') === 'overall')
+                ->filter(fn ($row) => ($row->best_award ?? '') === 'kizumbi')
                 ->values();
         } else {
             $source = $data->bestStudents();

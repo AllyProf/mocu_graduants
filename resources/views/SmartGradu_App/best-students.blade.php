@@ -135,7 +135,9 @@
 			<div class="sg-people-list">
 				@foreach($students as $index => $student)
 					@php
-						$isOverall = ($student->best_award ?? '') === 'overall';
+						$award = $student->best_award ?? 'programme';
+						$isOverall = $award === 'overall';
+						$isKizumbi = $award === 'kizumbi';
 						$year = $student->year_of_study ?? '';
 					@endphp
 					<article
@@ -146,7 +148,7 @@
 						data-year="{{ $year }}"
 						data-level="{{ $student->study_level }}"
 						data-programme="{{ $student->programme_short }}"
-						data-award="{{ $student->best_award ?? 'programme' }}"
+						data-award="{{ $award }}"
 						data-gpa="{{ $student->gpa ?? '' }}"
 						data-search="{{ $student->full_name }} {{ $student->registration_number ?? '' }} {{ $student->programme }} {{ $student->programme_short }} {{ $student->gender }} {{ $year }}"
 					>
@@ -164,11 +166,29 @@
 								@endif
 								@if($isOverall)
 									<span class="sg-people-award" data-i18n="overall">Overall</span>
+								@elseif($isKizumbi)
+									<span class="sg-people-award">KICoB</span>
 								@else
 									<span class="sg-people-award" data-i18n="bestStudentBadge">Best student</span>
 								@endif
 							</span>
-							<span class="sg-people-meta">{{ $student->programme_short }} · {{ $student->study_level }}@if($year !== '') · {{ $year }}@endif</span>
+							@php
+								$progShort = trim((string) ($student->programme_short ?? ''));
+								$progLevel = trim((string) ($student->study_level ?? ''));
+								$progName = trim((string) ($student->programme ?? ''));
+								if ($progShort !== '' && strcasecmp($progShort, $progLevel) === 0 && $progName !== '') {
+									$progMeta = $progShort . ' · ' . $progName;
+								} else {
+									$progMeta = $progShort;
+									if ($progLevel !== '') {
+										$progMeta .= ($progMeta !== '' ? ' · ' : '') . $progLevel;
+									}
+								}
+								if ($year !== '') {
+									$progMeta .= ($progMeta !== '' ? ' · ' : '') . $year;
+								}
+							@endphp
+							<span class="sg-people-meta">{{ $progMeta }}</span>
 						</div>
 					</article>
 				@endforeach
