@@ -28,10 +28,27 @@ class BestStudentController extends Controller
 
     public function overall(GraduationData $data)
     {
+        $levelRank = [
+            'PhD' => 0,
+            'Masters' => 1,
+            'Postgraduate Diploma' => 2,
+            'Bachelor Degree' => 3,
+            'Diploma' => 4,
+            'Certificate' => 5,
+        ];
+
         $students = $data->bestStudents()
             ->filter(fn ($row) => ($row->best_award ?? '') === 'overall')
-            ->values()
-            ->take(8);
+            ->sort(function ($a, $b) use ($levelRank) {
+                $aRank = $levelRank[$a->study_level ?? ''] ?? 99;
+                $bRank = $levelRank[$b->study_level ?? ''] ?? 99;
+                if ($aRank !== $bRank) {
+                    return $aRank <=> $bRank;
+                }
+
+                return ((float) ($b->gpa ?? 0)) <=> ((float) ($a->gpa ?? 0));
+            })
+            ->values();
 
         return view('SmartGradu_App.best-students-overall', [
             'students' => $students,

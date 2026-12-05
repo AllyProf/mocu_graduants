@@ -344,6 +344,22 @@ class GraduationData
                     return $aOverall <=> $bOverall;
                 }
 
+                if ($aOverall === 0) {
+                    $levelRank = [
+                        'PhD' => 0,
+                        'Masters' => 1,
+                        'Postgraduate Diploma' => 2,
+                        'Bachelor Degree' => 3,
+                        'Diploma' => 4,
+                        'Certificate' => 5,
+                    ];
+                    $aRank = $levelRank[$a->study_level ?? ''] ?? 99;
+                    $bRank = $levelRank[$b->study_level ?? ''] ?? 99;
+                    if ($aRank !== $bRank) {
+                        return $aRank <=> $bRank;
+                    }
+                }
+
                 return ((float) ($b->gpa ?? 0)) <=> ((float) ($a->gpa ?? 0));
             })
             ->values();
