@@ -39,7 +39,25 @@ class ListPdfCacheService
     {
         $filters = $this->normalizeFilters($request);
         $meta = $this->metaFor($type);
+        // PDF download link always resolves to this hashed cache path.
         $path = $this->cachePath($type, $filters);
+
+        // When you place the booklet at storage/app/graduation/static/mocu-graduands.pdf,
+        // copy it into the hash path (download URL stays hash-based).
+        if ($type === self::TYPE_GRADUANDS && $this->filtersAreEmpty($filters)) {
+            $static = $this->staticGraduandsPdfPath();
+            if (is_file($static)) {
+                File::ensureDirectoryExists(dirname($path));
+                if (! is_file($path) || filemtime($path) < filemtime($static)) {
+                    File::copy($static, $path);
+                }
+                $stable = $this->stableFullPath($type);
+                File::ensureDirectoryExists(dirname($stable));
+                if (! is_file($stable) || filemtime($stable) < filemtime($static)) {
+                    File::copy($static, $stable);
+                }
+            }
+        }
 
         if (! is_file($path)) {
             $this->raiseLimits();
@@ -51,6 +69,26 @@ class ListPdfCacheService
             'Content-Type' => 'application/pdf',
             'Cache-Control' => 'private, max-age=300',
         ]);
+    }
+
+    /**
+     * Path for the prepared full graduands PDF (place file here when ready).
+     * Expected: storage/app/graduation/static/mocu-graduands.pdf
+     */
+    protected function staticGraduandsPdfPath(): string
+    {
+        return storage_path('app/graduation/static/mocu-graduands.pdf');
+    }
+
+    /**
+     * @param  array{q: string, level: string, programme: string, year: string}  $filters
+     */
+    protected function filtersAreEmpty(array $filters): bool
+    {
+        return ($filters['q'] ?? '') === ''
+            && ($filters['level'] ?? '') === ''
+            && ($filters['programme'] ?? '') === ''
+            && ($filters['year'] ?? '') === '';
     }
 
     /**
@@ -76,9 +114,17 @@ class ListPdfCacheService
             $path = $this->cachePath($type, $filters);
             $stable = $this->stableFullPath($type);
 
-            $this->writePdf($path, $meta, $rows, $filters);
-            File::ensureDirectoryExists(dirname($stable));
-            File::copy($path, $stable);
+            if ($type === self::TYPE_GRADUANDS && is_file($this->staticGraduandsPdfPath())) {
+                $static = $this->staticGraduandsPdfPath();
+                File::ensureDirectoryExists(dirname($path));
+                File::copy($static, $path);
+                File::ensureDirectoryExists(dirname($stable));
+                File::copy($static, $stable);
+            } else {
+                $this->writePdf($path, $meta, $rows, $filters);
+                File::ensureDirectoryExists(dirname($stable));
+                File::copy($path, $stable);
+            }
 
             $built[$type] = $stable;
         }
