@@ -387,7 +387,7 @@ class GraduationData
     }
 
     /**
-     * KICoB (Kizumbi) prize winners only.
+     * KICoB prize winners only.
      */
     public function kizumbiBestStudents(): Collection
     {

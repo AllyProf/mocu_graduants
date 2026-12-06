@@ -46,7 +46,7 @@ class BestStudentController extends Controller
     }
 
     /**
-     * KICoB (Kizumbi Institute) prize winners only.
+     * KICoB prize winners only.
      */
     public function kizumbi(GraduationData $data)
     {

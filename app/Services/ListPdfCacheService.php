@@ -209,9 +209,9 @@ class ListPdfCacheService
                 'showAward' => true,
             ],
             self::TYPE_BEST_KIZUMBI => [
-                'title' => 'Kizumbi Best Students Report',
+                'title' => 'KICoB Best Students Report',
                 'eventTitle' => 'Graduation Ceremony · 11 December 2026',
-                'sectionTitle' => 'Kizumbi Best Students',
+                'sectionTitle' => 'KICoB Best Students',
                 'filename' => 'mocu-best-students-kizumbi.pdf',
                 'showYear' => false,
                 'showAward' => true,

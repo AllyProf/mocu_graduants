@@ -45,7 +45,7 @@ class ListPdfController extends Controller
     }
 
     /**
-     * Export Kizumbi best students as PDF (cached).
+     * Export KICoB best students as PDF (cached).
      */
     public function bestStudentsKizumbi(Request $request, GraduationData $data): BinaryFileResponse
     {
