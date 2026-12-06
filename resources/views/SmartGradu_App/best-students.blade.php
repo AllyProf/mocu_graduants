@@ -45,7 +45,7 @@
 						<span class="sg-best-campus-banner-kicker"><i class="fa fa-trophy" aria-hidden="true"></i></span>
 						<strong data-i18n="overallBestShort">Overall Best</strong>
 						<small class="sg-best-campus-banner-cta">
-							<span data-i18n="viewList">Click to view the list</span>
+							<span data-i18n="viewList">Click to view the list please</span>
 							<i class="fa fa-angle-right" aria-hidden="true"></i>
 						</small>
 					</span>
@@ -62,7 +62,7 @@
 						<span class="sg-best-campus-banner-kicker"><i class="fa fa-star" aria-hidden="true"></i></span>
 						<strong data-i18n="kicobBest">KICoB Best</strong>
 						<small class="sg-best-campus-banner-cta">
-							<span data-i18n="viewList">Click to view the list</span>
+							<span data-i18n="viewList">Click to view the list please</span>
 							<i class="fa fa-angle-right" aria-hidden="true"></i>
 						</small>
 					</span>
