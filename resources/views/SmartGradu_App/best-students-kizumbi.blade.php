@@ -14,7 +14,7 @@
 			</a>
 			<div class="sg-section-title">
 				<span class="sg-caption" data-i18n="captionBest">Top Performers</span>
-				<h1 class="sg-pagehead-title-wrap" data-i18n="kizumbiBestStudents">KICoB Best Students</h1>
+				<h1 class="sg-pagehead-title-wrap" data-i18n="kicobBestStudents">KICoB Best Students</h1>
 			</div>
 			<div class="sg-pagehead-actions">
 				@include('SmartGradu_App.partials.page-pdf', ['pdfUrl' => route('best-students.kizumbi.pdf')])

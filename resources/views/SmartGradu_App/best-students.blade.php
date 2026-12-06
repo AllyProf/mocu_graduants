@@ -60,7 +60,7 @@
 					<span class="sg-best-campus-banner-shade" aria-hidden="true"></span>
 					<span class="sg-best-campus-banner-body">
 						<span class="sg-best-campus-banner-kicker"><i class="fa fa-star" aria-hidden="true"></i></span>
-						<strong data-i18n="kizumbiBest">KICoB Best</strong>
+						<strong data-i18n="kicobBest">KICoB Best</strong>
 						<small class="sg-best-campus-banner-cta">
 							<span data-i18n="viewList">Click to view list</span>
 							<i class="fa fa-angle-right" aria-hidden="true"></i>
