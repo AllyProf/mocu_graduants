@@ -15,7 +15,11 @@
 				<h1 data-i18n="graduands">Graduands</h1>
 			</div>
 			<div class="sg-pagehead-actions">
-				@include('SmartGradu_App.partials.page-pdf', ['pdfUrl' => route('graduands.pdf')])
+				@include('SmartGradu_App.partials.page-pdf', [
+					'pdfUrl' => asset('SmartGradu_App/docs/KITABU MAHAFALI 12 TAREHE 10 DESEMBA 2026.pdf'),
+					'directDownload' => true,
+					'downloadName' => 'KITABU MAHAFALI 12 TAREHE 10 DESEMBA 2026.pdf',
+				])
 			</div>
 		</div>
 	</div>

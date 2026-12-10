@@ -2214,27 +2214,13 @@ body.sg-body,
 	align-self: center;
 }
 
-/* Programme meta (BAF · Bachelor Degree) and award title on one row */
-.sg-people-meta-row {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 8px;
-	min-width: 0;
-	width: 100%;
-}
-
-.sg-people-meta-row .sg-people-meta {
-	flex: 0 1 auto;
-	min-width: 0;
-}
-
-.sg-people-meta-row .sg-people-award {
-	margin: 0 0 0 auto;
-	flex: 0 1 auto;
-	min-width: 0;
-	align-self: center;
-	text-align: right;
+/* Full-width award title pill on its own row (e.g. Leadership & Sports) */
+.sg-people-award-full {
+	margin-top: 4px;
+	white-space: normal;
+	overflow: visible;
+	text-overflow: clip;
+	border-radius: 10px;
 }
 
 .sg-people-stat {

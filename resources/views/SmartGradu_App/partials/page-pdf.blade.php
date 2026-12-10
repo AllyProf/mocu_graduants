@@ -1,15 +1,21 @@
 {{-- Pagehead PDF download control (Graduands / Best Students) --}}
 @php
 	$pdfUrl = $pdfUrl ?? '#';
+	$directDownload = ! empty($directDownload);
+	$downloadName = $downloadName ?? '';
 @endphp
 <a
 	href="{{ $pdfUrl }}"
 	class="sg-pagehead-pdf"
-	data-pdf-download
-	data-pdf-base="{{ $pdfUrl }}"
+	@if($directDownload)
+		download="{{ $downloadName }}"
+	@else
+		data-pdf-download
+		data-pdf-base="{{ $pdfUrl }}"
+		onclick="return window.sgDownloadPdf ? window.sgDownloadPdf(event, this) : true"
+	@endif
 	aria-label="Download PDF"
 	title="Download PDF"
-	onclick="return window.sgDownloadPdf ? window.sgDownloadPdf(event, this) : true"
 >
 	<span class="sg-pagehead-pdf-badge" aria-hidden="true">
 		<svg class="sg-pagehead-pdf-doc" viewBox="0 0 24 24" width="16" height="16" focusable="false">

@@ -103,14 +103,11 @@
 									<span class="sg-people-reg is-empty" aria-hidden="true"></span>
 								@endif
 							</span>
-							{{-- Programme meta and the award title share one row --}}
-							<span class="sg-people-meta-row">
-								@include('SmartGradu_App.partials.people-programme-meta', [
-									'row' => $student,
-									'showYear' => true,
-								])
-								<span class="sg-people-award">{{ $student->award_display ?? 'Leadership & Sports' }}</span>
-							</span>
+							@include('SmartGradu_App.partials.people-programme-meta', [
+								'row' => $student,
+								'showYear' => true,
+							])
+							<span class="sg-people-award sg-people-award-full">{{ $student->award_display ?? 'Leadership & Sports' }}</span>
 						</div>
 					</article>
 				@endforeach
