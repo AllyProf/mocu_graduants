@@ -387,12 +387,13 @@ class GraduationData
     }
 
     /**
-     * Moshi / main Best Students list (excludes KICoB campus winners, which have their own page).
+     * Moshi / main Best Students list (excludes KICoB and Leadership & Sports winners,
+     * which each have their own special list page).
      */
     public function mainCampusBestStudents(): Collection
     {
         return $this->bestStudents()
-            ->reject(fn ($row) => ($row->best_award ?? '') === 'kizumbi')
+            ->reject(fn ($row) => in_array($row->best_award ?? '', ['kizumbi', 'leadership_sports'], true))
             ->values();
     }
 
@@ -403,6 +404,38 @@ class GraduationData
     {
         return $this->bestStudents()
             ->filter(fn ($row) => ($row->best_award ?? '') === 'kizumbi')
+            ->values();
+    }
+
+    /**
+     * Display title for each Leadership & Sports winner, keyed by full name (uppercase).
+     * Kept in code (not in best-students.json) so the JSON stays limited to sample fields.
+     */
+    public const LEADERSHIP_SPORTS_TITLES = [
+        'OTHMAN MWIDINI MAJESHI' => 'Overall Best Student in Leadership – KICoB',
+        'MEDISON ADRASTON CHARLES' => 'Overall Best Male Athlete Student',
+        'YASIN AMRI YASIN' => 'Overall Best Footballer Student',
+        'SARAH CHRISTOPHER MBWAGA' => 'Overall Best Netballer Student',
+        'JAMIL RASHID CHIKOYO' => 'Overall Best Basketballer Student',
+        'ESTER WILSON MREMI' => 'Overall Best Student in Arts and Creativity',
+        'IRENE EMMANUEL KWEKA' => 'Overall Best Tennis Student',
+        'ZAINA MOHAMEDI MBWAMBO' => 'Overall Best Female Volleyballer Student',
+    ];
+
+    /**
+     * Leadership and Sports prize winners only.
+     * Each row gets an `award_display` property (its title) for the list page.
+     */
+    public function leadershipSportsBestStudents(): Collection
+    {
+        return $this->bestStudents()
+            ->filter(fn ($row) => ($row->best_award ?? '') === 'leadership_sports')
+            ->map(function ($row) {
+                $key = strtoupper(trim((string) ($row->full_name ?? '')));
+                $row->award_display = self::LEADERSHIP_SPORTS_TITLES[$key] ?? 'Leadership & Sports';
+
+                return $row;
+            })
             ->values();
     }
 

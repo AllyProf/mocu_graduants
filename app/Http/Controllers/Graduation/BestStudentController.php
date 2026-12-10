@@ -54,4 +54,14 @@ class BestStudentController extends Controller
             'students' => $data->kizumbiBestStudents(),
         ]);
     }
+
+    /**
+     * Leadership and Sports prize winners only.
+     */
+    public function leadershipSports(GraduationData $data)
+    {
+        return view('SmartGradu_App.best-students-leadership-sports', [
+            'students' => $data->leadershipSportsBestStudents(),
+        ]);
+    }
 }

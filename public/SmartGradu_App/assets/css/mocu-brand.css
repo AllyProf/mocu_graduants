@@ -2214,6 +2214,29 @@ body.sg-body,
 	align-self: center;
 }
 
+/* Programme meta (BAF · Bachelor Degree) and award title on one row */
+.sg-people-meta-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	min-width: 0;
+	width: 100%;
+}
+
+.sg-people-meta-row .sg-people-meta {
+	flex: 0 1 auto;
+	min-width: 0;
+}
+
+.sg-people-meta-row .sg-people-award {
+	margin: 0 0 0 auto;
+	flex: 0 1 auto;
+	min-width: 0;
+	align-self: center;
+	text-align: right;
+}
+
 .sg-people-stat {
 	width: 72px;
 	padding: 7px 6px;
@@ -3985,6 +4008,10 @@ body.sg-body,
 	display: grid;
 	grid-template-columns: 1fr 1fr;
 	gap: 10px;
+}
+
+.sg-best-campus-banner-wide {
+	grid-column: 1 / -1;
 }
 
 .sg-best-campus-banner {

@@ -27,6 +27,8 @@ class ListPdfCacheService
 
     public const TYPE_BEST_KIZUMBI = 'best-students-kizumbi';
 
+    public const TYPE_BEST_LEADERSHIP_SPORTS = 'best-students-leadership-sports';
+
     /** Rows per DomPDF pass — keeps peak memory low on shared hosts. */
     protected const PDF_CHUNK_SIZE = 150;
 
@@ -34,7 +36,7 @@ class ListPdfCacheService
      * Filename of the prepared graduation booklet under storage/app/graduation/static/.
      * Update this constant next ceremony if the booklet filename changes.
      */
-    protected const STATIC_GRADUANDS_PDF = 'KITABU MAHAFALI 12 TAREHE 09 DESEMBA 2026.pdf';
+    protected const STATIC_GRADUANDS_PDF = 'KITABU MAHAFALI 12 TAREHE 10 DESEMBA 2026.pdf';
 
     /**
      * Return a cached PDF download, generating the file on cache miss.
@@ -106,6 +108,7 @@ class ListPdfCacheService
             self::TYPE_BEST_STUDENTS,
             self::TYPE_BEST_OVERALL,
             self::TYPE_BEST_KIZUMBI,
+            self::TYPE_BEST_LEADERSHIP_SPORTS,
             self::TYPE_GRADUANDS,
         ] as $type) {
             $filters = $this->normalizeFilters(new Request());
@@ -191,6 +194,7 @@ class ListPdfCacheService
             self::TYPE_BEST_STUDENTS => 'mocu-best-students.pdf',
             self::TYPE_BEST_OVERALL => 'mocu-best-students-overall.pdf',
             self::TYPE_BEST_KIZUMBI => 'mocu-best-students-kizumbi.pdf',
+            self::TYPE_BEST_LEADERSHIP_SPORTS => 'mocu-best-students-leadership-sports.pdf',
             self::TYPE_GRADUANDS => 'mocu-graduands.pdf',
         ];
         $name = $names[$type] ?? 'mocu-report.pdf';
@@ -225,6 +229,8 @@ class ListPdfCacheService
             $source = $data->overallBestStudents();
         } elseif ($type === self::TYPE_BEST_KIZUMBI) {
             $source = $data->kizumbiBestStudents();
+        } elseif ($type === self::TYPE_BEST_LEADERSHIP_SPORTS) {
+            $source = $data->leadershipSportsBestStudents();
         } else {
             $source = $data->mainCampusBestStudents();
         }
@@ -259,6 +265,14 @@ class ListPdfCacheService
                 'eventTitle' => 'Graduation Ceremony · 11 December 2026',
                 'sectionTitle' => 'KICoB Best Students',
                 'filename' => 'mocu-best-students-kizumbi.pdf',
+                'showYear' => false,
+                'showAward' => true,
+            ],
+            self::TYPE_BEST_LEADERSHIP_SPORTS => [
+                'title' => 'Best in Leadership & Sports Report',
+                'eventTitle' => 'Graduation Ceremony · 11 December 2026',
+                'sectionTitle' => 'Best in Leadership & Sports',
+                'filename' => 'mocu-best-students-leadership-sports.pdf',
                 'showYear' => false,
                 'showAward' => true,
             ],

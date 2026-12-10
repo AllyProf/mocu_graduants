@@ -51,4 +51,12 @@ class ListPdfController extends Controller
     {
         return $this->pdfCache->download(ListPdfCacheService::TYPE_BEST_KIZUMBI, $request, $data);
     }
+
+    /**
+     * Export Leadership & Sports best students as PDF (cached).
+     */
+    public function bestStudentsLeadershipSports(Request $request, GraduationData $data): BinaryFileResponse
+    {
+        return $this->pdfCache->download(ListPdfCacheService::TYPE_BEST_LEADERSHIP_SPORTS, $request, $data);
+    }
 }

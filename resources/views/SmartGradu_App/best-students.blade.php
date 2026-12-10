@@ -67,6 +67,23 @@
 						</small>
 					</span>
 				</a>
+				<a href="{{ route('best-students.leadership-sports') }}" class="sg-best-campus-banner sg-best-campus-banner-wide">
+					<img
+						class="sg-best-campus-banner-img"
+						src="{{ asset('SmartGradu_App/assets/img/sports_banner.JPG') }}"
+						alt=""
+						loading="lazy"
+					>
+					<span class="sg-best-campus-banner-shade" aria-hidden="true"></span>
+					<span class="sg-best-campus-banner-body">
+						<span class="sg-best-campus-banner-kicker"><i class="fa fa-futbol-o" aria-hidden="true"></i></span>
+						<strong data-i18n="leadershipSportsBest">Best in Leadership &amp; Sports</strong>
+						<small class="sg-best-campus-banner-cta">
+							<span data-i18n="viewList">Click to view list</span>
+							<i class="fa fa-angle-right" aria-hidden="true"></i>
+						</small>
+					</span>
+				</a>
 			</div>
 		</div>
 

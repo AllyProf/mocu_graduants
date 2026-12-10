@@ -778,5 +778,101 @@
         "is_best_student": true,
         "best_award": "kizumbi",
         "registration_number": "MoCU/CED-K/1282/25"
+    },
+    {
+        "full_name": "OTHMAN MWIDINI MAJESHI",
+        "gender": "Male",
+        "study_level": "Diploma",
+        "year_of_study": "",
+        "programme": "Diploma in Co-operative Management and Accounting",
+        "programme_short": "DCMA",
+        "gpa": null,
+        "is_best_student": true,
+        "best_award": "leadership_sports",
+        "registration_number": "MoCU/DCMA-K/1289/24"
+    },
+    {
+        "full_name": "MEDISON ADRASTON CHARLES",
+        "gender": "Male",
+        "study_level": "Bachelor Degree",
+        "year_of_study": "",
+        "programme": "Bachelor of Community Economic Development",
+        "programme_short": "BCED",
+        "gpa": null,
+        "is_best_student": true,
+        "best_award": "leadership_sports",
+        "registration_number": "MoCU/BCED/1433/23"
+    },
+    {
+        "full_name": "YASIN AMRI YASIN",
+        "gender": "Male",
+        "study_level": "Bachelor Degree",
+        "year_of_study": "",
+        "programme": "Bachelor of Accounting and Finance",
+        "programme_short": "BAF",
+        "gpa": null,
+        "is_best_student": true,
+        "best_award": "leadership_sports",
+        "registration_number": ""
+    },
+    {
+        "full_name": "SARAH CHRISTOPHER MBWAGA",
+        "gender": "Female",
+        "study_level": "Bachelor Degree",
+        "year_of_study": "",
+        "programme": "Bachelor of Accounting and Finance",
+        "programme_short": "BAF",
+        "gpa": null,
+        "is_best_student": true,
+        "best_award": "leadership_sports",
+        "registration_number": "MoCU/BAF/2157/23"
+    },
+    {
+        "full_name": "JAMIL RASHID CHIKOYO",
+        "gender": "Male",
+        "study_level": "Bachelor Degree",
+        "year_of_study": "",
+        "programme": "Bachelor of Business Information and Communication Technology",
+        "programme_short": "BBICT",
+        "gpa": null,
+        "is_best_student": true,
+        "best_award": "leadership_sports",
+        "registration_number": "MoCU/BBICT/1117/23"
+    },
+    {
+        "full_name": "ESTER WILSON MREMI",
+        "gender": "Female",
+        "study_level": "Bachelor Degree",
+        "year_of_study": "",
+        "programme": "Bachelor of Marketing and Entrepreneurship",
+        "programme_short": "BME",
+        "gpa": null,
+        "is_best_student": true,
+        "best_award": "leadership_sports",
+        "registration_number": ""
+    },
+    {
+        "full_name": "IRENE EMMANUEL KWEKA",
+        "gender": "Female",
+        "study_level": "Diploma",
+        "year_of_study": "",
+        "programme": "Diploma in Business Enterprise Management",
+        "programme_short": "DBEM",
+        "gpa": null,
+        "is_best_student": true,
+        "best_award": "leadership_sports",
+        "registration_number": ""
+    },
+    {
+        "full_name": "ZAINA MOHAMEDI MBWAMBO",
+        "gender": "Female",
+        "study_level": "Bachelor Degree",
+        "year_of_study": "",
+        "programme": "Bachelor of Accounting and Finance",
+        "programme_short": "BAF",
+        "gpa": null,
+        "is_best_student": true,
+        "best_award": "leadership_sports",
+        "registration_number": "MoCU/BAF/2167/23"
     }
 ]

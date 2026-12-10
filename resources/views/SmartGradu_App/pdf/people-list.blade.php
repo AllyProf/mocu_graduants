@@ -259,6 +259,9 @@
 						} elseif (!empty($row->is_best_student) && ($row->best_award ?? '') === 'kizumbi') {
 							$note = 'KICoB best';
 							$badgeClass = 'badge badge-green';
+						} elseif (!empty($row->is_best_student) && ($row->best_award ?? '') === 'leadership_sports') {
+							$note = $row->award_display ?? 'Leadership & Sports';
+							$badgeClass = 'badge badge-green';
 						} elseif (!empty($row->is_best_student)) {
 							$note = 'Best student';
 						}
