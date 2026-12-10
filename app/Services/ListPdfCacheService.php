@@ -31,6 +31,12 @@ class ListPdfCacheService
     protected const PDF_CHUNK_SIZE = 150;
 
     /**
+     * Filename of the prepared graduation booklet under storage/app/graduation/static/.
+     * Update this constant next ceremony if the booklet filename changes.
+     */
+    protected const STATIC_GRADUANDS_PDF = 'KITABU MAHAFALI 12 TAREHE 09 DESEMBA 2026.pdf';
+
+    /**
      * Return a cached PDF download, generating the file on cache miss.
      *
      * Cache hits skip DomPDF and student-list work — only a file serve.
@@ -42,20 +48,15 @@ class ListPdfCacheService
         // PDF download link always resolves to this hashed cache path.
         $path = $this->cachePath($type, $filters);
 
-        // When you place the booklet at storage/app/graduation/static/mocu-graduands.pdf,
-        // copy it into the hash path (download URL stays hash-based).
+        // When the prepared booklet exists at storage/app/graduation/static/,
+        // serve it directly for the unfiltered Graduands PDF download.
         if ($type === self::TYPE_GRADUANDS && $this->filtersAreEmpty($filters)) {
             $static = $this->staticGraduandsPdfPath();
             if (is_file($static)) {
-                File::ensureDirectoryExists(dirname($path));
-                if (! is_file($path) || filemtime($path) < filemtime($static)) {
-                    File::copy($static, $path);
-                }
-                $stable = $this->stableFullPath($type);
-                File::ensureDirectoryExists(dirname($stable));
-                if (! is_file($stable) || filemtime($stable) < filemtime($static)) {
-                    File::copy($static, $stable);
-                }
+                return response()->download($static, basename($static), [
+                    'Content-Type' => 'application/pdf',
+                    'Cache-Control' => 'private, max-age=300',
+                ]);
             }
         }
 
@@ -72,12 +73,11 @@ class ListPdfCacheService
     }
 
     /**
-     * Path for the prepared full graduands PDF (place file here when ready).
-     * Expected: storage/app/graduation/static/mocu-graduands.pdf
+     * Full path to the prepared graduation booklet PDF.
      */
     protected function staticGraduandsPdfPath(): string
     {
-        return storage_path('app/graduation/static/mocu-graduands.pdf');
+        return storage_path('app/graduation/static/'.self::STATIC_GRADUANDS_PDF);
     }
 
     /**

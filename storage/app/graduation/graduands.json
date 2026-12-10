@@ -28638,5 +28638,53 @@
         "programme": "Postgraduate Diploma in Community Development",
         "programme_short": "PGD-CD",
         "registration_number": "MoCU/PGD-CD/EV/024/25"
+    },
+    {
+        "full_name": "LEYLA ABDALLAH MNDEME",
+        "gender": "Female",
+        "study_level": "Diploma",
+        "programme": "Diploma in Co-operative Management and Accounting",
+        "programme_short": "DCMA",
+        "registration_number": "MoCU/DCMA/2837/22"
+    },
+    {
+        "full_name": "SHABANI I KOMBA",
+        "gender": "Male",
+        "study_level": "Bachelor Degree",
+        "programme": "Bachelor of Co-operative Management and Accounting",
+        "programme_short": "BCMA",
+        "registration_number": "MoCU/BCMA/260/22"
+    },
+    {
+        "full_name": "FATUMA JUMA MASANJA",
+        "gender": "Female",
+        "study_level": "Bachelor Degree",
+        "programme": "Bachelor of Community Economic Development",
+        "programme_short": "BCED",
+        "registration_number": "MoCU/BCED/1307/23"
+    },
+    {
+        "full_name": "JOHN DEOKRASIAS MNGANYA",
+        "gender": "Male",
+        "study_level": "Bachelor Degree",
+        "programme": "Bachelor of Laws",
+        "programme_short": "LL.B",
+        "registration_number": "MoCU/LL.B/1757/22"
+    },
+    {
+        "full_name": "INNOCENT JACOB BILUNGI",
+        "gender": "Male",
+        "study_level": "Diploma",
+        "programme": "Diploma in Business Information and Communication Technology",
+        "programme_short": "DBICT",
+        "registration_number": "MoCU/DBICT/583/22"
+    },
+    {
+        "full_name": "HAPPINESS EDWARD HASSAN",
+        "gender": "Female",
+        "study_level": "Bachelor Degree",
+        "programme": "Bachelor of Laws",
+        "programme_short": "LL.B",
+        "registration_number": "MoCU/LL.B/1888/22"
     }
 ]
