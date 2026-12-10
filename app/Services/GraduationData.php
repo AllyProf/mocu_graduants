@@ -387,6 +387,16 @@ class GraduationData
     }
 
     /**
+     * Moshi / main Best Students list (excludes KICoB campus winners, which have their own page).
+     */
+    public function mainCampusBestStudents(): Collection
+    {
+        return $this->bestStudents()
+            ->reject(fn ($row) => ($row->best_award ?? '') === 'kizumbi')
+            ->values();
+    }
+
+    /**
      * KICoB prize winners only.
      */
     public function kizumbiBestStudents(): Collection

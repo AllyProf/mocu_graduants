@@ -226,7 +226,7 @@ class ListPdfCacheService
         } elseif ($type === self::TYPE_BEST_KIZUMBI) {
             $source = $data->kizumbiBestStudents();
         } else {
-            $source = $data->bestStudents();
+            $source = $data->mainCampusBestStudents();
         }
 
         return $this->filterPeople($source, $filters);

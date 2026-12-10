@@ -22,12 +22,12 @@ use App\Services\GraduationData;
 class BestStudentController extends Controller
 {
     /**
-     * Full best-students list with filters (level, programme, year, award).
+     * Main best-students list (excludes KICoB campus winners, shown on the KICoB page).
      */
     public function index(GraduationData $data)
     {
         return view('SmartGradu_App.best-students', [
-            'students' => $data->bestStudents(),
+            'students' => $data->mainCampusBestStudents(),
             'programmes' => $data->programmes(),
             'programmesByLevel' => $data->programmesByLevel(),
             'studyLevels' => $data->studyLevels(),
